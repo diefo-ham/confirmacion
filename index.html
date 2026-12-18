@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>confirmacion</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ac:#1a63c6;--bg:light-dark(#dfeaf7,#0e1622);--card:light-dark(#ffffff,#172131);--ink:light-dark(#16202c,#e5ecf5);--mute:light-dark(#5a6878,#93a2b5);--line:light-dark(#d3dde9,#2a3648);--soft:light-dark(#f2f6fb,#121b28);--flag:light-dark(#8a6510,#d9b44a);--warn:light-dark(#a3341f,#f0846c);--act:light-dark(var(--ac),color-mix(in srgb,var(--ac) 45%,#fff));--shadow:light-dark(0 1px 2px #1d26200d,0 6px 24px #1d262012,0 1px 2px #0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 22%,var(--bg)),var(--bg) 55%) fixed;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:500;margin:0;line-height:1.12;text-wrap:balance}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.shell{max-width:1120px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+aside{position:sticky;top:16px;padding:18px 0 10px;max-height:calc(100vh - 32px);overflow:auto}
+.brand{padding:0 20px 14px;border-bottom:1px solid var(--line)}
+.brand small{display:block;color:var(--mute);font-size:13px}
+.brand b{font-family:Literata,serif;font-weight:500;font-size:21px}
+.grp{padding:12px 20px 4px;font-size:15px;font-weight:600}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 20px 7px 30px;min-height:38px;font-size:15px}
+nav button[aria-current=page]{background:var(--soft);box-shadow:inset 3px 0 0 var(--ac);text-decoration:underline;text-underline-offset:3px}
+.dot{flex:none;width:16px;height:16px;border-radius:50%;border:1.6px dashed var(--mute)}
+.dot.ok{border:0;background:var(--act) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
+.dot.no{border:2px solid var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
+.dot.main{border-color:var(--flag);border-style:solid}
+.tools{padding:14px 20px 0;border-top:1px solid var(--line);margin-top:10px}
+.tools button{font-size:13px;color:var(--mute);min-height:36px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+#panel{display:none;padding:12px 0 0}#panel.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.sw{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+input[type=color]{width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:3px}
+.seg button{padding:6px 12px;border-radius:999px;font-size:13px;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:var(--shadow)}
+main{padding:28px 32px 30px;border-top:4px solid var(--ac)}
+.crumb{font-size:14px;color:var(--mute)}
+main h1{font-size:clamp(28px,5vw,40px);margin-top:4px}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+.lead{max-width:64ch;margin:14px 0 0}
+.q{margin-top:22px;max-width:680px}
+.ql{display:block;margin-bottom:6px}
+.qh{font-size:14px;color:var(--mute);margin:0 0 6px}
+.ans{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);white-space:pre-line;font-weight:500}
+.ans.blank{color:var(--mute);font-weight:400;font-style:italic}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--mute);font-weight:600}
+.tw{overflow-x:auto;max-width:100%}
+.cl{margin-top:18px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ac) 9%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent);font-size:15px;max-width:680px}
+.cl.urg{background:color-mix(in srgb,var(--warn) 10%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 45%,transparent)}
+.cl b.t{display:block;font-size:12.5px;color:var(--act);font-weight:600;margin-bottom:2px}
+.cl.urg b.t{color:var(--warn)}
+.cl ul{margin:4px 0 0;padding-left:18px}
+.ok-box{margin-top:30px;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:3px solid var(--flag);max-width:680px}
+.ok-box p{margin:0 0 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);font-size:14px}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--ac);color:var(--act);font-weight:600}
+.chip.neg[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--warn);color:var(--warn)}
+textarea.in{width:100%;min-height:76px;margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1.5;resize:vertical}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.sp{flex:1}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600}
+.ghost{min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.ta{width:100%;min-height:260px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font:13px/1.5 ui-monospace,Menlo,monospace}
+.okm{color:var(--act);font-weight:600;min-height:1.5em;margin:12px 0 0}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:15px}
+.dl dt{color:var(--mute)}
+.sum{margin-top:16px;display:grid;gap:6px;max-width:680px}
+.sum div{display:flex;gap:10px;align-items:center;font-size:15px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}aside{position:static;max-height:none}nav{display:flex;overflow-x:auto;gap:4px;padding:6px 10px 4px}.grp{display:none}nav button{flex:none;width:auto;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}nav button[aria-current=page]{box-shadow:inset 0 0 0 1.5px var(--ac);text-decoration:none}}
+@media(max-width:600px){main{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="card">
+  <div class="brand"><small>Copia para confirmar · 18 dic 2026</small><b>Common App de Diego (Ham)</b></div>
+  <nav id="nav" aria-label="Secciones"></nav>
+  <div class="tools"><button id="gear" aria-expanded="false">Apariencia</button>
+  <div id="panel">
+    <div class="row"><span id="sws" style="display:flex;gap:8px;flex-wrap:wrap"></span><input type="color" id="pick" aria-label="Color propio"></div>
+    <div class="row"><span class="seg" id="mode"><button data-md="">Auto</button><button data-md="light">Día</button><button data-md="dark">Noche</button></span></div>
+  </div></div>
+</aside>
+<main class="card" id="main" aria-live="polite"></main>
+</div>
+
+<script>
+{
+/* q: question text exactly as in the Common App; a: saved answer exactly as in the Common App ('' = left blank)
+   n: note from Claude (u = urgent) */
+const PAGES=[
+{id:'hola',g:'Inicio',nav:'Para usted',title:'Hola, Andrea',
+ lead:'Gracias por sus respuestas. Con ellas terminé de llenar mi Common App, y esta es una copia de cómo quedó, para que la revise y me confirme que su parte está concluida. Las preguntas y respuestas están copiadas tal cual aparecen hoy en la aplicación, en inglés.',
+ info:[
+ '<b>Cómo usarla:</b> en cada página, toque “Está bien” o “Hay que cambiar algo” (con un comentario). Al final, en <b>Confirmar</b>, hay un botón que copia todo como texto para que me lo mande por correo o mensaje.',
+ '<b>Una aclaración:</b> los recuadros azules que dicen <b>“Nota de Claude”</b> los escribió Claude, el asistente de inteligencia artificial con el que preparé esto. Son observaciones suyas, no mías ni de la escuela. Los recuadros rojos son lo más urgente.',
+ '<b>Fechas límite (Regular Decision)</b><dl class="dl"><dt>1 ene 2027</dt><dd>Harvard y Columbia</dd><dt>2 ene 2027</dt><dd>Yale</dd><dt>4 ene 2027</dt><dd>Rice</dd><dt>5 ene 2027</dt><dd>NYU</dd></dl>'],
+ notes:[{u:1,h:'Lo más urgente: el School Report',t:'En las cinco universidades, el School Report aparece como <b>“Not Started”</b> en mi cuenta. En la revisión usted contestó “Entregado”; lo que sí figura como entregado es su Counselor Recommendation (19/10/2026). Está en la página “Sus formularios”.'}]},
+
+{id:'cur',g:'Education',nav:'Current or Most Recent Secondary/High School',title:'Current or Most Recent Secondary/High School',
+ items:[
+ {q:'Current or most recent secondary/high school',a:'Saint George Prep School\nVillas del Refugio\n#159\nHeroica Matamoros, Tamaulipas 87400\nMexico\nIndependent'},
+ {q:'Date of entry',a:'August 2023'},
+ {q:'Is this a boarding school?',a:'No'},
+ {q:'Did or will you graduate from this school?',a:'Yes'},
+ {q:'Graduation date',a:'June 2027'},
+ {q:'Please indicate if any of these options will have affected your progression through or since secondary/high school. Check all that apply.',a:'No change in progression'}]},
+
+{id:'oth',g:'Education',nav:'Other Secondary/High Schools',title:'Other Secondary/High Schools',
+ items:[
+ {q:'If you have attended any secondary/high schools not listed in the previous section, please indicate the number of schools.',a:'1'},
+ {q:'Secondary/high school 2',a:'Nelson Academy\n66 W Flagler Street\nSuite 900\nMiama, FL 33130\nUSA\nCEEB Code : 650667'},
+ {q:'Secondary/high school 2 from date',a:'April 2026'},
+ {q:'Secondary/high school 2 to date',a:'June 2027'},
+ {q:'Please provide details about why you left each of the above secondary/high schools.',a:'I have not left Nelson Academy. I am enrolled with Nelson Academy at the same time as Saint George Prep School, given that it follows an asynchronous format, and I expect to receive its diploma in 23 June 2027.'}],
+ notes:[{t:'“Miama, FL” es como aparece la dirección de Nelson en la base de datos de Common App; no se puede editar. Antes, en esta página estaba guardada American School of Tampico (donde Diego estudió hasta 8º), escondida detrás del “0”; se reemplazó por Nelson. El cuadro de explicación es obligatorio aunque Diego no haya dejado la escuela.'}]},
+
+{id:'col',g:'Education',nav:'Colleges & Universities',title:'Colleges & Universities',
+ items:[{q:'If you have ever taken coursework at a college or university, please indicate the number of colleges.',a:'0'}]},
+
+{id:'grd',g:'Education',nav:'Grades',title:'Grades',
+ items:[
+ {q:'Graduating class size (approx.)',a:'53'},
+ {q:'Class rank reporting',a:'None'},
+ {q:'GPA Scale reporting',a:'10'},
+ {q:'Cumulative GPA',a:'9.6'},
+ {q:'GPA weighting',a:'Unweighted'}],
+ notes:[{t:'Estos datos deben coincidir con lo que su School Report diga.'}]},
+
+{id:'crs',g:'Education',nav:'Current or Most Recent Year Courses',title:'Current or Most Recent Year Courses',main:1,
+ items:[
+ {h:'Please list all courses you are taking this academic year. If you are not currently enrolled, please list courses from your most recent academic year.',q:'How many courses would you like to report?',a:'14'},
+ {q:'Please select the course scheduling system your institution is using.',a:'Semester'},
+ {table:[
+ ['History','History/Social Science','Regular/Standard','First Semester'],
+ ['Physics','Physics','Regular/Standard','First Semester'],
+ ['Calculus','Calculus','Regular/Standard','First Semester'],
+ ['Marketing','Other/Elective','Regular/Standard','First Semester'],
+ ['Art','Art (Visual or Performing)','Regular/Standard','First Semester'],
+ ['Finance','Other/Elective','Regular/Standard','First Semester'],
+ ['Economics','History/Social Science','Regular/Standard','First Semester'],
+ ['Socioemotional Development','Other/Elective','Regular/Standard','First Semester'],
+ ['Spanish','Foreign/World Language','Regular/Standard','First Semester'],
+ ['English','Foreign/World Language','Regular/Standard','First Semester'],
+ ['French','Foreign/World Language','Regular/Standard','First Semester'],
+ ['Health','Physical Education/Health','Regular/Standard','First Semester'],
+ ['AP Calculus AB','Calculus','Advanced Placement (AP)','Full Year'],
+ ['AP Macroeconomics','History/Social Science','Advanced Placement (AP)','Full Year']]}],
+ notes:[{u:1,h:'Esta página no sigue al pie de la letra su respuesta',t:'Usted indicó reportar todos los semestres hasta 11º (35 materias). La aplicación solo permite <b>15 cursos como máximo</b> y pide <b>los de este año escolar</b>, así que no cabían. Diego decidió reportar solo este año: las 12 materias del 5º semestre, traducidas al inglés y en Regular/Standard, más los dos cursos de Nelson que lleva este año, como AP. Los semestres anteriores los verán las universidades en el transcript.'},
+ {t:'Para que usted lo verifique:<ul><li>Usted solo definió el área de los idiomas (Foreign/World Language). Las demás áreas las asignó Claude.</li><li>Los nombres salen de las notas de Diego en Notion, traducidos; no los cotejamos con la boleta oficial.</li><li>“Full Year” en los dos AP es una suposición.</li><li>Si “Calculus” y “Economics” de St. George son las mismas clases que los AP de Nelson, estarían repetidas.</li><li>Las materias del 6º semestre no están, porque aún no las tenemos. Su respuesta decía “se reportan como quinto semestre”; si quiso decir que se agreguen ya, díganos cuáles son.</li></ul>'}]},
+
+{id:'hon',g:'Education',nav:'Honors',title:'Honors',
+ items:[{q:'Do you wish to report any honors related to your academic achievements beginning with the ninth grade or international equivalent?',a:'No'}]},
+
+{id:'cbo',g:'Education',nav:'Community-Based Organizations',title:'Community-Based Organizations',
+ items:[{q:'Indicate the number of community programs or organizations that have provided you with free assistance in your application process.',a:'0'}]},
+
+{id:'fut',g:'Education',nav:'Future Plans',title:'Future Plans',
+ items:[
+ {q:'When do you plan to start college?',a:'2026 or 2027'},
+ {q:'Highest degree you intend to earn',a:"Master's (MA, MS)"},
+ {q:'Career interest',a:'Business owner or proprietor'}]},
+
+{id:'tst',g:'Testing',nav:'Tests Taken',title:'Tests Taken',
+ items:[
+ {q:'In addition to sending official score reports as required by colleges, do you wish to self-report scores or future test dates for any of the following standardized tests: ACT, SAT/SAT Subject, AP, IB, Cambridge, TOEFL, PTE Academic, IELTS, and Duolingo English Test?',a:'Yes'},
+ {q:'Indicate all tests you wish to report. Be sure to include tests you expect to take in addition to tests you have already taken.',a:'SAT Tests'},
+ {q:'International applicants: Is promotion within your educational system based upon standard leaving examinations given at the end of lower and/or senior secondary school by a state or national leaving examinations board? (Students studying in the US typically answer no to this question.)',a:'No'}],
+ notes:[{t:'No hay calificaciones de exámenes AP: Nelson no ofrece los exámenes, solo los cursos.'}]},
+
+{id:'frm',g:'Universidades',nav:'Sus formularios',title:'Recommenders and FERPA: Counselor',main:1,
+ src:'Igual en las cinco: Harvard, Yale, Columbia, NYU y Rice',
+ items:[
+ {q:'Counselor',a:'Andrea Martínez\nSchool Counselor\nInvited on 09/21/2026'},
+ {q:'School Report',a:'Not Started'},
+ {q:'Counselor Recommendation',a:'Submitted : 10/19/2026'},
+ {q:'Optional Report',a:''},{q:'Optional Report 2',a:''},{q:'Mid Year Report',a:''},{q:'Final Report',a:''}],
+ notes:[{u:1,h:'El School Report no aparece como enviado',t:'En las cinco universidades dice “Not Started”. Es el formulario que acompaña al transcript, el perfil escolar y los datos de Grades, así que sin él la solicitud queda incompleta. Si usted ya lo mandó por otra vía, o lo dejó a medias en su cuenta de Common App, avíseme para entender qué pasa. Las fechas límite empiezan el 1 de enero.'},
+ {t:'Rice se agregó a la lista después de su revisión anterior; su fecha límite es el 4 de enero. Como acordamos, el Mid Year Report va en enero, y ahí (o en el Optional Report) usted incluirá los AP que Diego terminó después del 19 de octubre. Además, NYU pide a Diego llenar STARS (un registro de calificaciones) con su transcript.'}]},
+
+{id:'dis',g:'Universidades',nav:'Preguntas de disciplina',title:'Preguntas de disciplina',
+ src:'Harvard (Other Information), Yale (Additional Questions) y Rice (Additional Background Information)',
+ items:[
+ {h:'Harvard University',q:'Have you ever been found responsible for a disciplinary violation at any educational institution you have attended from the ninth grade (or the international equivalent) forward, whether related to academic misconduct or behavioral misconduct, that resulted in a disciplinary action?',a:'No'},
+ {h:'Yale University',q:'3. We believe that interactions with school disciplinary processes often occur in circumstances that are vital to understanding a student’s experience and its impact on their academic and personal life. Since entering high school, have you ever been found responsible for a disciplinary violation, whether related to academic misconduct or behavioral misconduct, that resulted in probation, suspension, removal, dismissal, or expulsion from your school?',a:'No'},
+ {h:'Rice University',q:'Have you ever been found responsible for a disciplinary violation at any educational institution you have attended from the 9th grade (or the international equivalent) forward, whether related to academic misconduct or behavioral misconduct, that resulted in a disciplinary action? These actions could include, but are not limited to: probation, suspension, removal, dismissal, or expulsion from the institution.',a:'No'}],
+ notes:[{t:'Usted contestó que Diego no tiene carta de mala conducta ni suspensión. Harvard y Rice preguntan por <b>cualquier</b> acción disciplinaria desde 9º, no solo suspensión, así que le pedimos confirmar que no hay ninguna (por ejemplo, un reporte o sanción menor), y que su School Report diga lo mismo.'}]},
+
+{id:'uni',g:'Universidades',nav:'Otras preguntas',title:'Otras preguntas de las universidades',
+ items:[
+ {h:'Harvard University · Academics',q:'If you listed any honors or awards in the Honors section of the Common Application, please provide a link to the honor/award if available.',a:''},
+ {h:'Yale University · Academics',q:'Include scores from any additional standardized tests you wish to have considered (e.g. A-Levels, AIME, school leaving certificates). If your school makes predictions for A-Level or IB exams, note them here. Provide the name, score, and date (month and year) you completed or will complete the test.',a:''},
+ {h:'Columbia University · Academics',q:'Optional: You may use the space below to list any additional results or predicted scores from academic examinations you have taken or plan to take. These exams may include International Baccalaureate, A Levels, school leaving exams/certificates, AIME, AMC 10, national exams or other results you would like for us to consider. Many students will not have additional information to share. If this is the case, the space below should be left blank.',a:''},
+ {h:'Columbia University · Application Affirmations',q:'Per the Common App affirmations, I agree to notify Columbia Undergraduate Admissions immediately should there be any change to the information requested in this application. This includes, but is not limited to, current or most recent year coursework.',a:'Yes, I have read and understand this statement.'},
+ {h:'Columbia University · Application Affirmations',q:'I certify that all secondary/high schools I have attended appear in the education section of the Common Application.',a:'Yes, I have read and understand this statement.'},
+ {h:'New York University · Academics',q:'NYU requires a complete record of your secondary/high school education.',a:'I will list my current or most recent secondary/high school as well as all other secondary/high schools I have attended in the Common App Education section.'},
+ {h:'New York University · Academics',q:'NYU requires the Self-reported Transcript and Academic Record System (STARS).',a:'I will obtain a copy of my high school transcript and complete the STARS.'},
+ {h:'Rice University · Academics',q:'Have you received two years of full-time instruction in English during secondary school?',a:'No'}],
+ notes:[{t:'Las de Yale y Columbia quedaron en blanco, como usted indicó (no hay certificado adicional al kárdex). Honors está en “No”, así que el enlace de Harvard también queda en blanco. La de Rice no estaba en su revisión: ¿St. George imparte sus clases en inglés de tiempo completo? Si es así, la respuesta debería ser “Yes”.'}]},
+
+{id:'ok',g:'Confirmar',nav:'Confirmar y enviar',title:'Confirmar y enviar'}
+];
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=ls.get('snap.v1',null)||{pg:'hola',st:{},cm:{},fin:'',done:''};
+const save=()=>ls.set('snap.v1',S);
+const rev=PAGES.filter(p=>p.items);
+
+function nav(){let g='',h='';PAGES.forEach(p=>{if(p.g!==g){g=p.g;h+=`<div class="grp">${esc(g)}</div>`}
+ const st=S.st[p.id];h+=`<button data-pg="${p.id}"${S.pg===p.id?' aria-current="page"':''}><span class="dot${st==='ok'?' ok':st==='no'?' no':p.main?' main':''}"></span>${esc(p.nav)}</button>`});$('#nav').innerHTML=h}
+function note(n){return `<div class="cl${n.u?' urg':''}"><b class="t">Nota de Claude${n.h?': '+esc(n.h):''}</b>${n.t}</div>`}
+function item(it){
+ if(it.table)return `<div class="q" style="max-width:none"><div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Course name</th><th>Course subject</th><th>Course level</th><th>Course schedule</th></tr></thead><tbody>${it.table.map((r,i)=>`<tr><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+ return `<div class="q">${it.h?`<p class="qh">${esc(it.h)}</p>`:''}<span class="ql">${esc(it.q)}</span><div class="ans${it.a?'':' blank'}">${it.a?esc(it.a):'(en blanco)'}</div></div>`}
+function out(){const o=['CONFIRMACIÓN DE ANDREA: Common App de Diego (Ham)',''];
+ rev.forEach(p=>{const st=S.st[p.id];o.push(`• ${p.title}: ${st==='ok'?'Está bien':st==='no'?'Hay que cambiar algo':'(sin revisar)'}`);const c=(S.cm[p.id]||'').trim();if(c)o.push(`   Comentario: ${c}`)});
+ if(S.fin.trim())o.push('','Algo más: '+S.fin.trim());
+ o.push('',S.done==='yes'?'✓ Doy por concluida mi parte en la aplicación.':S.done==='no'?'✗ Aún no doy por concluida mi parte.':'(Sin confirmación final)');
+ return o.join('\n')}
+function render(){nav();const p=PAGES.find(x=>x.id===S.pg)||PAGES[0],i=PAGES.indexOf(p),nx=PAGES[i+1];
+ let h=`<div class="crumb">${esc(p.g)}</div><h1>${esc(p.title)}</h1>${p.src?`<p class="src">${esc(p.src)}</p>`:''}${p.lead?`<p class="lead">${esc(p.lead)}</p>`:''}`;
+ if(p.info)h+=p.info.map(x=>`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">${x}</div>`).join('');
+ if(p.items)h+=p.items.map(item).join('');
+ if(p.notes)h+=p.notes.map(note).join('');
+ if(p.items){const st=S.st[p.id];h+=`<div class="ok-box"><p>¿Esta página está bien?</p><div class="chips"><button class="chip" data-st="ok" aria-pressed="${st==='ok'}">Está bien</button><button class="chip neg" data-st="no" aria-pressed="${st==='no'}">Hay que cambiar algo</button></div><textarea class="in" data-cm="${p.id}" aria-label="Comentario" placeholder="Comentario para Diego (opcional)">${esc(S.cm[p.id])}</textarea></div>`}
+ if(p.id==='ok'){const pend=rev.filter(x=>!S.st[x.id]);
+  h+=`<div class="sum">${rev.map(x=>{const st=S.st[x.id];return `<div><span class="dot${st==='ok'?' ok':st==='no'?' no':''}"></span>${esc(x.title)}</div>`}).join('')}</div>
+  ${pend.length?`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">Páginas sin revisar: ${esc(pend.map(x=>x.nav).join(', '))}. Se copian igual.</div>`:''}
+  <div class="ok-box" style="border-left-color:var(--ac)"><p>¿Da por concluida su parte en la aplicación de Diego?</p><div class="chips"><button class="chip" data-done="yes" aria-pressed="${S.done==='yes'}">Sí, mi parte está concluida</button><button class="chip neg" data-done="no" aria-pressed="${S.done==='no'}">Todavía no</button></div><textarea class="in" data-fin="1" aria-label="Algo más" placeholder="¿Algo más que deba saber? (opcional)">${esc(S.fin)}</textarea></div>
+  <div class="foot"><button class="btn" id="cp">Copiar respuestas</button><span class="sp"></span><button class="ghost" id="see">Ver el texto</button></div><p class="okm" id="okm" aria-live="polite"></p><textarea class="ta" id="ta" readonly hidden>${esc(out())}</textarea>`}
+ else h+=`<div class="foot"><span class="sp"></span>${nx?`<button class="btn" data-pg="${nx.id}">${p.id==='hola'?'Empezar':'Continue'}</button>`:''}</div>`;
+ $('#main').innerHTML=h}
+function go(id){S.pg=id;save();render();window.scrollTo({top:0})}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.closest('#panel')||b.id==='gear')return;const d=b.dataset;
+ if(d.pg){go(d.pg);return}
+ if(d.st){S.st[S.pg]=S.st[S.pg]===d.st?undefined:d.st}
+ else if(d.done){S.done=S.done===d.done?'':d.done}
+ else if(b.id==='see'){const t=$('#ta');t.value=out();t.hidden=!t.hidden;return}
+ else if(b.id==='cp'){const t=out(),ta=$('#ta'),m=$('#okm');ta.value=t;try{if(!navigator.clipboard)throw 0;await navigator.clipboard.writeText(t);m.textContent='Copiado. Péguelo en un correo o mensaje para Diego.';b.textContent='Copiado ✓'}catch(_){ta.hidden=false;ta.focus();ta.select();m.textContent='Seleccione el texto, cópielo y péguelo en un mensaje para Diego.'}return}
+ else return;save();render()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.cm!==undefined)S.cm[d.cm]=t.value;else if(d.fin)S.fin=t.value;else return;save()});
+
+const AC=['#1a63c6','#1e5a38','#2d5f7a','#7a4b2d','#5b4a7a'],root=document.documentElement;
+let ac=ls.get('cons.ac2','#1a63c6'),mode=ls.get('cons.mode','');
+function look(){root.style.setProperty('--ac',ac);if(mode)root.dataset.theme=mode;else delete root.dataset.theme;
+ $('#sws').innerHTML=AC.map((c,i)=>`<button class="sw" style="background:${c}" data-c2="${c}" aria-label="${i===0?'Azul Common App':c}" aria-pressed="${c===ac}"></button>`).join('');
+ $('#pick').value=ac;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===mode))}
+$('#gear').onclick=()=>{const on=$('#panel').classList.toggle('on');$('#gear').setAttribute('aria-expanded',on)};
+$('#sws').addEventListener('click',e=>{const c=e.target.dataset.c2;if(c){ac=c;ls.set('cons.ac2',ac);look()}});
+$('#pick').oninput=e=>{ac=e.target.value;ls.set('cons.ac2',ac);look()};
+$('#mode').addEventListener('click',e=>{const m=e.target.dataset.md;if(m!==undefined){mode=m;ls.set('cons.mode',mode);look()}});
+look();render();
+}
+</script>
+</body>
+</html>
