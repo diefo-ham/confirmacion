@@ -108,7 +108,7 @@ const PAGES=[
 {id:'hola',g:'Inicio',nav:'Para usted',title:'Hola, Andrea',
  lead:'Gracias por sus respuestas. Con ellas terminé de llenar mi Common App, y esta es una copia de cómo quedó, para que la revise y me confirme que su parte está concluida. Las preguntas y respuestas están copiadas tal cual aparecen hoy en la aplicación, en inglés.',
  info:[
- '<b>Cómo usarla:</b> en cada página, toque “Está bien” o “Hay que cambiar algo” (con un comentario). Al final, en <b>Confirmar</b>, hay un botón que copia todo como texto para que me lo mande por correo o mensaje.',
+ '<b>Cómo usarla:</b> en cada página, toque “Está bien” o “Hay que cambiar algo” (con un comentario), y conteste las tarjetas de preguntas tocando una opción; el comentario es opcional. Así no tendremos que volver a preguntarle. Al final, en <b>Confirmar</b>, hay un botón que copia todo como texto para que me lo mande por correo o mensaje.',
  '<b>Una aclaración:</b> los recuadros azules que dicen <b>“Nota de Claude”</b> los escribió Claude, el asistente de inteligencia artificial con el que preparé esto. Son observaciones suyas, no mías ni de la escuela. Los recuadros rojos son lo más urgente.',
  '<b>Fechas límite (Regular Decision)</b><dl class="dl"><dt>1 ene 2027</dt><dd>Harvard y Columbia</dd><dt>2 ene 2027</dt><dd>Yale</dd><dt>4 ene 2027</dt><dd>Rice</dd><dt>5 ene 2027</dt><dd>NYU</dd></dl>'],
  notes:[{u:1,h:'Lo más urgente: el School Report',t:'En las cinco universidades, el School Report aparece como <b>“Not Started”</b> en mi cuenta. En la revisión usted contestó “Entregado”; lo que sí figura como entregado es su Counselor Recommendation (19/10/2026). Está en la página “Sus formularios”.'}]},
@@ -144,7 +144,8 @@ const PAGES=[
  {t:'Lo que las boletas no permiten verificar: el tamaño del grupo (53) y que no se reporte ranking; esos datos los tiene la escuela. La escala de 10 y “Unweighted” sí son consistentes con las boletas: todas las calificaciones están sobre 10 y ningún curso suma puntos extra.'}],
  qs:[
  {id:'gpa',h:'¿Qué promedio (GPA) llevará su School Report?',t:'Con este número también llenaremos el registro STARS de NYU, que ya está capturado y no se enviará hasta que usted conteste.',o:['Se queda 9.6','Es el de las boletas (9.72 a 9.76)','Es otro número'],ph:'Número exacto, y si incluye o no los AP de DLX (opcional)'},
- {id:'hum',h:'Humanidades I, 1er semestre: ¿cuál calificación es la correcta?',t:'El SICEMS dice 9.8 y la Academic Transcript dice 8.7.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario (opcional)'}]},
+ {id:'hum',h:'Humanidades I, 1er semestre: ¿cuál calificación es la correcta?',t:'El SICEMS dice 9.8 y la Academic Transcript dice 8.7.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario (opcional)'},
+ {id:'grp',h:'¿Son correctos el tamaño del grupo (53) y que no se reporte ranking?',t:'Estos datos no se pueden verificar con las boletas; solo los tiene la escuela.',o:['Sí, son correctos','Hay que corregir algo'],ph:'Qué hay que corregir (opcional)'}]},
 
 {id:'crs',g:'Education',nav:'Current or Most Recent Year Courses',title:'Current or Most Recent Year Courses',main:1,
  items:[
@@ -166,7 +167,10 @@ const PAGES=[
  ['AP Calculus AB','Calculus','Advanced Placement (AP)','Full Year'],
  ['AP Macroeconomics','History/Social Science','Advanced Placement (AP)','Full Year']]}],
  notes:[{u:1,h:'Esta página no sigue al pie de la letra su respuesta',t:'Usted indicó reportar todos los semestres hasta 11º (35 materias). La aplicación solo permite <b>15 cursos como máximo</b> y pide <b>los de este año escolar</b>, así que no cabían. Diego decidió reportar solo este año: las 12 materias del 5º semestre, traducidas al inglés y en Regular/Standard, más los dos cursos de Nelson que lleva este año, como AP. Los semestres anteriores los verán las universidades en el transcript.'},
- {t:'Para que usted lo verifique:<ul><li>Usted solo definió el área de los idiomas (Foreign/World Language). Las demás áreas las asignó Claude.</li><li>Los nombres salen de las notas de Diego en Notion, traducidos; no los cotejamos con la boleta oficial.</li><li>“Full Year” en los dos AP es una suposición.</li><li>Si “Calculus” y “Economics” de St. George son las mismas clases que los AP de Nelson, estarían repetidas.</li><li>Las materias del 6º semestre no están, porque aún no las tenemos. Su respuesta decía “se reportan como quinto semestre”; si quiso decir que se agreguen ya, díganos cuáles son.</li></ul>'}]},
+ {t:'Para que usted lo verifique:<ul><li>Usted solo definió el área de los idiomas (Foreign/World Language). Las demás áreas las asignó Claude.</li><li>Los nombres salen de las notas de Diego en Notion, traducidos; no los cotejamos con la boleta oficial.</li><li>“Full Year” en los dos AP es una suposición.</li></ul>'}],
+ qs:[
+ {id:'rep',h:'¿Calculus y Economics de St. George son las mismas clases que AP Calculus AB y AP Macroeconomics de Nelson?',t:'Si son las mismas, estarían repetidas en la lista.',o:['Son las mismas','Son clases distintas'],ph:'Comentario (opcional)'},
+ {id:'sem',h:'¿Agregamos ya las materias del 6º semestre?',t:'Su respuesta anterior decía “se reportan como quinto semestre”. Aún no tenemos la lista del 6º.',o:['No, se quedan como 5º semestre','Sí, agregarlas'],ph:'Si dijo que sí: cuáles son las materias'}]},
 
 {id:'hon',g:'Education',nav:'Honors',title:'Honors',
  items:[{q:'Do you wish to report any honors related to your academic achievements beginning with the ninth grade or international equivalent?',a:'No'}]},
@@ -186,7 +190,19 @@ const PAGES=[
  {q:'Counselor Recommendation',a:'Submitted : 10/19/2026'},
  {q:'Optional Report',a:''},{q:'Optional Report 2',a:''},{q:'Mid Year Report',a:''},{q:'Final Report',a:''}],
  notes:[{u:1,h:'El School Report no aparece como enviado',t:'En las cinco universidades dice “Not Started”. Es el formulario que acompaña al transcript, el perfil escolar y los datos de Grades, así que sin él la solicitud queda incompleta. Si usted ya lo mandó por otra vía, o lo dejó a medias en su cuenta de Common App, avíseme para entender qué pasa. Las fechas límite empiezan el 1 de enero.'},
- {t:'Rice se agregó a la lista después de su revisión anterior; su fecha límite es el 4 de enero. Como acordamos, el Mid Year Report va en enero, y ahí (o en el Optional Report) usted incluirá los AP que Diego terminó después del 19 de octubre. Además, NYU pide a Diego llenar STARS (un registro de calificaciones) con su transcript; ya está capturado y no se enviará hasta que usted conteste las dos preguntas del final de la página Grades.'}]},
+ {t:'Rice se agregó a la lista después de su revisión anterior; su fecha límite es el 4 de enero. Como acordamos, el Mid Year Report va en enero, y ahí (o en el Optional Report) usted incluirá los AP que Diego terminó después del 19 de octubre. Además, NYU pide a Diego llenar STARS (un registro de calificaciones) con su transcript; ya está capturado y sus pendientes están en la página “NYU: STARS”.'}],
+ qs:[
+ {id:'srp',h:'¿En qué estado está el School Report?',t:'Aparece como “Not Started” en las cinco universidades, y las fechas límite empiezan el 1 de enero.',o:['Ya lo envié','Lo envío antes del 1 de enero','Necesito ayuda para enviarlo'],ph:'Fecha en que lo envió o lo enviará (opcional)'},
+ {id:'mid',h:'¿Enviará el Mid Year Report en enero, con los AP que Diego terminó después del 19 de octubre?',t:'Así quedamos antes. Solo confirmamos que sigue en pie.',o:['Sí','No, hay otro plan'],ph:'Comentario (opcional)'}]},
+
+{id:'stars',g:'Universidades',nav:'NYU: STARS',title:'NYU: STARS (registro de calificaciones)',main:1,
+ lead:'NYU pide que Diego llene STARS, un registro de calificaciones que se captura a mano a partir de las boletas. Ya está capturado con las dos boletas de Diego (38 cursos de Saint George y los 9 AP de Nelson), pero no se envía hasta que usted conteste. Quedan 4 detalles; su promedio y la calificación de Humanidades I (en la página Grades) se usarán aquí también.',
+ notes:[{u:1,h:'Una vez enviado, STARS ya no se puede modificar',t:'NYU lo compara después con el transcript oficial. Por eso, todo lo de abajo debe quedar resuelto antes de enviarlo.'}],
+ qs:[
+ {id:'esc',h:'¿La escuela tiene una equivalencia oficial de números a letras?',t:'STARS pide cómo se convierten las calificaciones numéricas a letras (por ejemplo, 9 a 10 = A).',o:['Sí, existe','No existe'],ph:'Si existe, escríbala (por ejemplo, 9 a 10 = A, 8 a 8.9 = B)'},
+ {id:'con',h:'¿Quiere que su nombre y contacto aparezcan en STARS?',t:'STARS tiene una sección para el consejero. Por ahora está vacía.',o:['Sí, con mi nombre y contacto','Prefiero que no aparezca'],ph:'Nombre y correo como quiere que aparezcan (si dijo que sí)'},
+ {id:'idi',h:'¿En qué idioma se imparten las materias?',t:'Puse español en las materias del bachillerato, e inglés en English I a IV y en los AP.',o:['Está bien así','Hay que cambiarlo'],ph:'Cuáles cambian y a qué idioma (opcional)'},
+ {id:'f23',h:'¿Qué pasó en el ciclo 2023-24?',t:'La Common App dice que Diego entró a Saint George en agosto de 2023, pero las boletas empiezan en agosto de 2024, y ese ciclo quedó vacío en STARS.',o:['Hay boleta de 2023-24','No, debe quedar vacío','La fecha de entrada es otra'],ph:'Aclaración (por ejemplo, la fecha correcta de entrada)'}]},
 
 {id:'dis',g:'Universidades',nav:'Preguntas de disciplina',title:'Preguntas de disciplina',
  src:'Harvard (Other Information), Yale (Additional Questions) y Rice (Additional Background Information)',
@@ -194,7 +210,9 @@ const PAGES=[
  {h:'Harvard University',q:'Have you ever been found responsible for a disciplinary violation at any educational institution you have attended from the ninth grade (or the international equivalent) forward, whether related to academic misconduct or behavioral misconduct, that resulted in a disciplinary action?',a:'No'},
  {h:'Yale University',q:'3. We believe that interactions with school disciplinary processes often occur in circumstances that are vital to understanding a student’s experience and its impact on their academic and personal life. Since entering high school, have you ever been found responsible for a disciplinary violation, whether related to academic misconduct or behavioral misconduct, that resulted in probation, suspension, removal, dismissal, or expulsion from your school?',a:'No'},
  {h:'Rice University',q:'Have you ever been found responsible for a disciplinary violation at any educational institution you have attended from the 9th grade (or the international equivalent) forward, whether related to academic misconduct or behavioral misconduct, that resulted in a disciplinary action? These actions could include, but are not limited to: probation, suspension, removal, dismissal, or expulsion from the institution.',a:'No'}],
- notes:[{t:'Usted contestó que Diego no tiene carta de mala conducta ni suspensión. Harvard y Rice preguntan por <b>cualquier</b> acción disciplinaria desde 9º, no solo suspensión, así que le pedimos confirmar que no hay ninguna (por ejemplo, un reporte o sanción menor), y que su School Report diga lo mismo.'}]},
+ notes:[{t:'Usted contestó que Diego no tiene carta de mala conducta ni suspensión. Harvard y Rice preguntan por <b>cualquier</b> acción disciplinaria desde 9º, no solo suspensión, así que le pedimos confirmar que no hay ninguna (por ejemplo, un reporte o sanción menor), y que su School Report diga lo mismo.'}],
+ qs:[
+ {id:'dsc',h:'¿Diego no tiene ninguna acción disciplinaria, ni siquiera menor, desde 9º?',t:'Harvard y Rice preguntan por cualquier acción, no solo suspensión. Su School Report debe decir lo mismo.',o:['Confirmo: ninguna','Sí hay alguna'],ph:'Si hay alguna, cuál (opcional)'}]},
 
 {id:'uni',g:'Universidades',nav:'Otras preguntas',title:'Otras preguntas de las universidades',
  items:[
@@ -206,7 +224,9 @@ const PAGES=[
  {h:'New York University · Academics',q:'NYU requires a complete record of your secondary/high school education.',a:'I will list my current or most recent secondary/high school as well as all other secondary/high schools I have attended in the Common App Education section.'},
  {h:'New York University · Academics',q:'NYU requires the Self-reported Transcript and Academic Record System (STARS).',a:'I will obtain a copy of my high school transcript and complete the STARS.'},
  {h:'Rice University · Academics',q:'Have you received two years of full-time instruction in English during secondary school?',a:'No'}],
- notes:[{t:'Las de Yale y Columbia quedaron en blanco, como usted indicó (no hay certificado adicional al kárdex). Honors está en “No”, así que el enlace de Harvard también queda en blanco. La de Rice no estaba en su revisión: ¿St. George imparte sus clases en inglés de tiempo completo? Si es así, la respuesta debería ser “Yes”.'}]},
+ notes:[{t:'Las de Yale y Columbia quedaron en blanco, como usted indicó (no hay certificado adicional al kárdex). Honors está en “No”, así que el enlace de Harvard también queda en blanco. La de Rice (dos años de instrucción en inglés) no estaba en su revisión; está en la pregunta de abajo.'}],
+ qs:[
+ {id:'ric',h:'¿Saint George imparte las clases en inglés de tiempo completo?',t:'Rice pregunta si Diego recibió dos años de instrucción en inglés de tiempo completo. Hoy la respuesta está en “No”; si la escuela sí imparte en inglés, debería ser “Yes”.',o:['Sí, en inglés de tiempo completo','No'],ph:'Comentario (opcional)'}]},
 
 {id:'ok',g:'Confirmar',nav:'Confirmar y enviar',title:'Confirmar y enviar'}
 ];
@@ -236,11 +256,12 @@ function render(){nav();const p=PAGES.find(x=>x.id===S.pg)||PAGES[0],i=PAGES.ind
  if(p.info)h+=p.info.map(x=>`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">${x}</div>`).join('');
  if(p.items)h+=p.items.map(item).join('');
  if(p.pre)h+=p.pre.map(note).join('');
- if(p.qs)h+=`<h2 class="qh2">Preguntas para usted</h2>`+p.qs.map((q,i)=>qa(q,i,p.qs.length)).join('');
  if(p.notes)h+=p.notes.map(note).join('');
+ if(p.qs)h+=`<h2 class="qh2">Preguntas para usted</h2>`+p.qs.map((q,i)=>qa(q,i,p.qs.length)).join('');
  if(p.items||p.qs){const st=S.st[p.id];h+=`<div class="ok-box"><p>${p.qs?'¿Lo demás de esta página está bien?':'¿Esta página está bien?'}</p><div class="chips"><button class="chip" data-st="ok" aria-pressed="${st==='ok'}">Está bien</button><button class="chip neg" data-st="no" aria-pressed="${st==='no'}">Hay que cambiar algo</button></div><textarea class="in" data-cm="${p.id}" aria-label="Comentario" placeholder="Comentario para Diego (opcional)">${esc(S.cm[p.id])}</textarea></div>`}
  if(p.id==='ok'){const pend=rev.filter(x=>!S.st[x.id]);
   h+=`<div class="sum">${rev.map(x=>{const st=S.st[x.id];return `<div><span class="dot${st==='ok'?' ok':st==='no'?' no':''}"></span>${esc(x.title)}</div>`}).join('')}</div>
+  ${(()=>{const u=PAGES.flatMap(p=>(p.qs||[]).filter(q=>!(S.qa[q.id]||{}).v).map(q=>({p,q})));if(!u.length)return `<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">Contestó todas las preguntas. Gracias.</div>`;const by={};u.forEach(x=>{(by[x.p.id]=by[x.p.id]||{p:x.p,n:0}).n++});return `<div class="cl urg"><b class="t">Faltan preguntas por contestar</b>${Object.values(by).map(x=>`<button class="ghost" data-pg="${x.p.id}" style="margin:6px 8px 0 0">${esc(x.p.nav)}: ${x.n}</button>`).join('')}</div>`})()}
   ${pend.length?`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">Páginas sin revisar: ${esc(pend.map(x=>x.nav).join(', '))}. Se copian igual.</div>`:''}
   <div class="ok-box" style="border-left-color:var(--ac)"><p>¿Da por concluida su parte en la aplicación de Diego?</p><div class="chips"><button class="chip" data-done="yes" aria-pressed="${S.done==='yes'}">Sí, mi parte está concluida</button><button class="chip neg" data-done="no" aria-pressed="${S.done==='no'}">Todavía no</button></div><textarea class="in" data-fin="1" aria-label="Algo más" placeholder="¿Algo más que deba saber? (opcional)">${esc(S.fin)}</textarea></div>
   <div class="foot"><button class="btn" id="cp">Copiar respuestas</button><span class="sp"></span><button class="ghost" id="see">Ver el texto</button></div><p class="okm" id="okm" aria-live="polite"></p><textarea class="ta" id="ta" readonly hidden>${esc(out())}</textarea>`}
