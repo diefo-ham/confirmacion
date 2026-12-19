@@ -83,7 +83,7 @@ textarea.in{width:100%;min-height:76px;margin-top:10px;padding:10px 12px;border-
 <body>
 <div class="shell">
 <aside class="card">
-  <div class="brand"><small>Copia para confirmar · 18 dic 2026</small><b>Common App de Diego (Ham)</b></div>
+  <div class="brand"><small>Copia para confirmar · 18 dic 2026 · actualizada 19 dic</small><b>Common App de Diego (Ham)</b></div>
   <nav id="nav" aria-label="Secciones"></nav>
   <div class="tools"><button id="gear" aria-expanded="false">Apariencia</button>
   <div id="panel">
@@ -135,7 +135,10 @@ const PAGES=[
  {q:'GPA Scale reporting',a:'10'},
  {q:'Cumulative GPA',a:'9.6'},
  {q:'GPA weighting',a:'Unweighted'}],
- notes:[{t:'Estos datos deben coincidir con lo que su School Report diga.'}]},
+ notes:[{t:'Estos datos deben coincidir con lo que su School Report diga.'},
+ {u:1,h:'El promedio de 9.6 no coincide con las boletas',t:'Recalculamos el promedio con las calificaciones de las dos boletas de Diego (el registro SICEMS del 16/12/2026 y la Academic Transcript del 18/12/2026, leídas de fotos, calificación por calificación). Con el bachillerato completo no sale 9.6: ese número solo sale si se promedian únicamente los 9 cursos AP de DLX.<div class="tw"><table class="tbl"><thead><tr><th>Qué se promedió</th><th style="text-align:right">Cursos</th><th style="text-align:right">Promedio</th></tr></thead><tbody><tr><td>Bachillerato, 4 semestres (SICEMS)</td><td style="text-align:right">38</td><td style="text-align:right">9.76</td></tr><tr><td>Bachillerato + los 9 cursos AP de DLX</td><td style="text-align:right">47</td><td style="text-align:right">9.72</td></tr><tr><td>Solo los 9 cursos AP de DLX</td><td style="text-align:right">9</td><td style="text-align:right">9.58</td></tr></tbody></table></div>¿Con qué número saldrá su School Report y cómo lo calculan (¿incluyen los AP de DLX?)? Este campo debe coincidir con ese número; hasta que usted lo confirme, no lo cambiamos.'},
+ {h:'Una calificación distinta entre las dos boletas',t:'Humanidades I (1er semestre; “Humanities I” en inglés): el SICEMS dice <b>9.8</b> y la Academic Transcript dice <b>8.7</b>. El resto de las calificaciones coincide en los dos documentos. Esa sola diferencia mueve el promedio unas 3 centésimas (por ejemplo, 9.76 pasaría a 9.73 con 8.7). ¿Cuál es la correcta? Conviene corregir la boleta que esté mal antes de enviar el School Report.'},
+ {t:'Lo que las boletas no permiten verificar: el tamaño del grupo (53) y que no se reporte ranking; esos datos los tiene la escuela. La escala de 10 y “Unweighted” sí son consistentes con las boletas: todas las calificaciones están sobre 10 y ningún curso suma puntos extra.'}]},
 
 {id:'crs',g:'Education',nav:'Current or Most Recent Year Courses',title:'Current or Most Recent Year Courses',main:1,
  items:[
