@@ -75,6 +75,12 @@ textarea.in{width:100%;min-height:76px;margin-top:10px;padding:10px 12px;border-
 .dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:15px}
 .dl dt{color:var(--mute)}
 .sum{margin-top:16px;display:grid;gap:6px;max-width:680px}
+.qh2{font-size:22px;margin-top:34px}
+.qa{margin-top:16px;max-width:680px;padding:16px 18px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.qa .qn{font-size:13px;color:var(--mute);margin:0 0 4px}
+.qa h3{font-size:19px;margin:0 0 8px}
+.qa .qt{margin:0 0 12px;font-size:15px}
+.qa textarea.in{min-height:56px}
 .sum div{display:flex;gap:10px;align-items:center;font-size:15px}
 @media(max-width:860px){.shell{grid-template-columns:1fr}aside{position:static;max-height:none}nav{display:flex;overflow-x:auto;gap:4px;padding:6px 10px 4px}.grp{display:none}nav button{flex:none;width:auto;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}nav button[aria-current=page]{box-shadow:inset 0 0 0 1.5px var(--ac);text-decoration:none}}
 @media(max-width:600px){main{padding:22px 16px}}
@@ -192,12 +198,19 @@ const PAGES=[
  {t:'Rice se agregó a la lista después de su revisión anterior; su fecha límite es el 4 de enero. Como acordamos, el Mid Year Report va en enero, y ahí (o en el Optional Report) usted incluirá los AP que Diego terminó después del 19 de octubre. Además, NYU pide a Diego llenar STARS (un registro de calificaciones) con su transcript; ya está capturado y las dudas están en la página “NYU: STARS”.'}]},
 
 {id:'stars',g:'Universidades',nav:'NYU: STARS',title:'NYU: STARS (registro de calificaciones)',main:1,
- lead:'NYU pide que Diego llene STARS, un registro de calificaciones que se captura a mano a partir de las boletas. Ya está capturado, pero todavía no se envía. Aquí están las dudas y las decisiones que tomamos por falta de datos, para que usted las confirme.',
+ lead:'NYU pide que Diego llene STARS, un registro de calificaciones que se captura a mano a partir de las boletas. Ya está capturado, pero todavía no se envía. Abajo hay 6 preguntas cortas para usted: toque una opción y, si quiere, agregue un comentario.',
+ pre:[
+ {u:1,h:'Todavía no se ha enviado',t:'Una vez enviado, STARS ya no se puede modificar, y NYU lo compara después con el transcript oficial. Por eso no lo enviamos hasta que usted conteste las preguntas de abajo. Mientras tanto todo se puede editar.'},
+ {h:'Lo que ya está capturado',t:'Se capturó con las dos boletas de Diego (el registro SICEMS del 16/12/2026 y la Academic Transcript del 18/12/2026), leídas de fotos.<div class="tw"><table class="tbl"><thead><tr><th>Escuela</th><th style="text-align:right">Cursos</th><th>Qué incluye</th></tr></thead><tbody><tr><td>Saint George Prep School</td><td style="text-align:right">38</td><td>Los 4 semestres del bachillerato (2024-25 y 2025-26), con GPA sin ponderar 9.6 (provisional), sin GPA ponderado y sin ranking</td></tr><tr><td>Nelson Academy</td><td style="text-align:right">9</td><td>Los 9 cursos AP, de año completo, sin GPA ni ranking reportados</td></tr></tbody></table></div>'}],
+ qs:[
+ {id:'gpa',h:'¿Qué promedio (GPA) llevará su School Report?',t:'En la Common App está 9.6, y en STARS puse 9.6 de forma provisional. Pero con las boletas sale entre 9.72 y 9.76 (9.6 solo sale si se promedian únicamente los 9 AP de DLX; ver la página Grades).',o:['Se queda 9.6','Es el de las boletas (9.72 a 9.76)','Es otro número'],ph:'Número exacto, y si incluye o no los AP de DLX'},
+ {id:'hum',h:'Humanidades I, 1er semestre: ¿cuál calificación es la correcta?',t:'El SICEMS dice 9.8 y la Academic Transcript dice 8.7. En STARS capturé 8.7. El resto de las calificaciones coincide en las dos boletas.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario'},
+ {id:'esc',h:'¿La escuela tiene una equivalencia oficial de números a letras?',t:'STARS pide cómo se convierten las calificaciones numéricas a letras (por ejemplo, 9 a 10 = A). Si no existe, lo dejamos sin llenar.',o:['Sí, existe','No existe'],ph:'Si existe, escríbala (por ejemplo, 9 a 10 = A, 8 a 8.9 = B)'},
+ {id:'con',h:'¿Quiere que su nombre y contacto aparezcan en STARS?',t:'STARS tiene una sección para el consejero. Por ahora está vacía.',o:['Sí, con mi nombre y contacto','Prefiero que no aparezca'],ph:'Nombre y correo como quiere que aparezcan (si dijo que sí)'},
+ {id:'idi',h:'¿En qué idioma se imparten las materias?',t:'STARS pide el idioma de cada curso. Puse español en las materias del bachillerato, e inglés en English I a IV y en los AP.',o:['Está bien así','Hay que cambiarlo'],ph:'Cuáles cambian y a qué idioma'},
+ {id:'f23',h:'¿Qué pasó en el ciclo 2023-24?',t:'La Common App dice que Diego entró a Saint George en agosto de 2023, pero las boletas empiezan en agosto de 2024, y ese ciclo quedó vacío en STARS.',o:['Hay boleta de 2023-24','No, debe quedar vacío','La fecha de entrada es otra'],ph:'Aclaración (por ejemplo, la fecha correcta de entrada)'}],
  notes:[
- {u:1,h:'Todavía no se ha enviado',t:'Una vez enviado, STARS ya no se puede modificar, y NYU lo compara después con el transcript oficial. Por eso no lo enviamos hasta que usted confirme los puntos de abajo. Mientras tanto todo se puede editar.'},
- {h:'Lo que ya está capturado',t:'Se capturó con las dos boletas de Diego (el registro SICEMS del 16/12/2026 y la Academic Transcript del 18/12/2026), leídas de fotos.<div class="tw"><table class="tbl"><thead><tr><th>Escuela</th><th style="text-align:right">Cursos</th><th>Qué incluye</th></tr></thead><tbody><tr><td>Saint George Prep School</td><td style="text-align:right">38</td><td>Los 4 semestres del bachillerato (2024-25 y 2025-26), con GPA sin ponderar 9.6 (provisional), sin GPA ponderado y sin ranking</td></tr><tr><td>Nelson Academy</td><td style="text-align:right">9</td><td>Los 9 cursos AP, de año completo, sin GPA ni ranking reportados</td></tr></tbody></table></div>'},
- {h:'Lo que necesitamos que usted confirme',t:'<ul><li><b>El promedio.</b> Puse 9.6 de forma provisional, para que coincida con la Common App. Con las boletas sale entre 9.72 y 9.76 (ver la página Grades). Cuando su School Report tenga el número definitivo, lo cambiamos en los dos lugares.</li><li><b>Humanidades I (1er semestre).</b> El SICEMS dice 9.8 y la Academic Transcript dice 8.7. Capturé 8.7. ¿Cuál es la correcta?</li><li><b>Escala de letras.</b> STARS pide cómo se convierten las calificaciones numéricas a letras en su escuela (por ejemplo, 9 a 10 = A). ¿Existe una equivalencia oficial? Si no, lo dejamos sin llenar.</li><li><b>Sus datos como consejera.</b> STARS tiene una sección para el consejero, que dejamos vacía. ¿Quiere que aparezca su nombre y contacto, o prefiere que no?</li></ul>'},
- {h:'Decisiones que tomamos por falta de datos',t:'<ul><li><b>Sistema educativo.</b> STARS no tiene la opción México, así que elegí “Bachiller / Bachillerato”, la más cercana.</li><li><b>Idioma de instrucción.</b> Supuse español en las materias del bachillerato y en inglés los cursos English I a IV y todos los AP. ¿Es correcto?</li><li><b>Nombres de las materias.</b> STARS obliga a elegir un título genérico de su lista, y los nuestros son aproximaciones (por ejemplo, English I/II quedó como “English 2”, y Pensamiento Matemático como “Integrated Algebra/Geometry” y después “Advanced Math”). El nombre real de cada materia sí se escribió completo.</li><li><b>Materias de dos semestres.</b> Las que van en pares (I/II) se capturaron como un solo curso con una calificación por semestre.</li><li><b>Fechas.</b> La Common App dice que Diego entró en agosto de 2023, pero las boletas empiezan en agosto de 2024; el ciclo 2023-24 quedó vacío. Tampoco se capturó el semestre actual, que aún no tiene calificaciones.</li><li><b>Nelson Academy.</b> No está en la base de datos de STARS (ni por su código 650667 ni por su nombre), así que se agregó a mano como escuela “sin lista”; en el resumen aparece su dirección de Miami con el estado como “Fo”. STARS solo ofrece el ciclo 2026-27 para Nelson, y ahí quedaron los 9 AP.</li></ul>'}]},
+ {h:'Decisiones que tomamos por falta de datos',t:'<ul><li><b>Sistema educativo.</b> STARS no tiene la opción México, así que elegí “Bachiller / Bachillerato”, la más cercana.</li><li><b>Nombres de las materias.</b> STARS obliga a elegir un título genérico de su lista, y los nuestros son aproximaciones (por ejemplo, English I/II quedó como “English 2”, y Pensamiento Matemático como “Integrated Algebra/Geometry” y después “Advanced Math”). El nombre real de cada materia sí se escribió completo.</li><li><b>Materias de dos semestres.</b> Las que van en pares (I/II) se capturaron como un solo curso con una calificación por semestre. Tampoco se capturó el semestre actual, que aún no tiene calificaciones.</li><li><b>Nelson Academy.</b> No está en la base de datos de STARS (ni por su código 650667 ni por su nombre), así que se agregó a mano como escuela “sin lista”; en el resumen aparece su dirección de Miami con el estado como “Fo”. STARS solo ofrece el ciclo 2026-27 para Nelson, y ahí quedaron los 9 AP.</li></ul>'}]},
 
 {id:'dis',g:'Universidades',nav:'Preguntas de disciplina',title:'Preguntas de disciplina',
  src:'Harvard (Other Information), Yale (Additional Questions) y Rice (Additional Background Information)',
@@ -225,18 +238,20 @@ const PAGES=[
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let S=ls.get('snap.v1',null)||{pg:'hola',st:{},cm:{},fin:'',done:''};
+let S=ls.get('snap.v1',null)||{pg:'hola',st:{},cm:{},fin:'',done:''};S.qa=S.qa||{};
 const save=()=>ls.set('snap.v1',S);
-const rev=PAGES.filter(p=>p.items);
+const rev=PAGES.filter(p=>p.items||p.qs);
 
 function nav(){let g='',h='';PAGES.forEach(p=>{if(p.g!==g){g=p.g;h+=`<div class="grp">${esc(g)}</div>`}
  const st=S.st[p.id];h+=`<button data-pg="${p.id}"${S.pg===p.id?' aria-current="page"':''}><span class="dot${st==='ok'?' ok':st==='no'?' no':p.main?' main':''}"></span>${esc(p.nav)}</button>`});$('#nav').innerHTML=h}
 function note(n){return `<div class="cl${n.u?' urg':''}"><b class="t">Nota de Claude${n.h?': '+esc(n.h):''}</b>${n.t}</div>`}
+function qa(q,i,n){const x=S.qa[q.id]||{};return `<div class="qa"><p class="qn">Pregunta ${i+1} de ${n}</p><h3>${esc(q.h)}</h3><p class="qt">${q.t}</p><div class="chips">${q.o.map(o=>`<button class="chip" data-qa="${q.id}" data-v="${esc(o)}" aria-pressed="${x.v===o}">${esc(o)}</button>`).join('')}</div><textarea class="in" data-qt="${q.id}" aria-label="Comentario" placeholder="${esc(q.ph)}">${esc(x.t)}</textarea></div>`}
 function item(it){
  if(it.table)return `<div class="q" style="max-width:none"><div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Course name</th><th>Course subject</th><th>Course level</th><th>Course schedule</th></tr></thead><tbody>${it.table.map((r,i)=>`<tr><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
  return `<div class="q">${it.h?`<p class="qh">${esc(it.h)}</p>`:''}<span class="ql">${esc(it.q)}</span><div class="ans${it.a?'':' blank'}">${it.a?esc(it.a):'(en blanco)'}</div></div>`}
 function out(){const o=['CONFIRMACIÓN DE ANDREA: Common App de Diego (Ham)',''];
- rev.forEach(p=>{const st=S.st[p.id];o.push(`• ${p.title}: ${st==='ok'?'Está bien':st==='no'?'Hay que cambiar algo':'(sin revisar)'}`);const c=(S.cm[p.id]||'').trim();if(c)o.push(`   Comentario: ${c}`)});
+ rev.forEach(p=>{const st=S.st[p.id];o.push(`• ${p.title}: ${st==='ok'?'Está bien':st==='no'?'Hay que cambiar algo':'(sin revisar)'}`);const c=(S.cm[p.id]||'').trim();if(c)o.push(`   Comentario: ${c}`);
+  if(p.qs)p.qs.forEach(q=>{const x=S.qa[q.id]||{},t=(x.t||'').trim();o.push(`   - ${q.h} ${x.v||'(sin responder)'}${t?' · '+t:''}`)})});
  if(S.fin.trim())o.push('','Algo más: '+S.fin.trim());
  o.push('',S.done==='yes'?'✓ Doy por concluida mi parte en la aplicación.':S.done==='no'?'✗ Aún no doy por concluida mi parte.':'(Sin confirmación final)');
  return o.join('\n')}
@@ -244,8 +259,10 @@ function render(){nav();const p=PAGES.find(x=>x.id===S.pg)||PAGES[0],i=PAGES.ind
  let h=`<div class="crumb">${esc(p.g)}</div><h1>${esc(p.title)}</h1>${p.src?`<p class="src">${esc(p.src)}</p>`:''}${p.lead?`<p class="lead">${esc(p.lead)}</p>`:''}`;
  if(p.info)h+=p.info.map(x=>`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">${x}</div>`).join('');
  if(p.items)h+=p.items.map(item).join('');
+ if(p.pre)h+=p.pre.map(note).join('');
+ if(p.qs)h+=`<h2 class="qh2">Preguntas para usted</h2>`+p.qs.map((q,i)=>qa(q,i,p.qs.length)).join('');
  if(p.notes)h+=p.notes.map(note).join('');
- if(p.items){const st=S.st[p.id];h+=`<div class="ok-box"><p>¿Esta página está bien?</p><div class="chips"><button class="chip" data-st="ok" aria-pressed="${st==='ok'}">Está bien</button><button class="chip neg" data-st="no" aria-pressed="${st==='no'}">Hay que cambiar algo</button></div><textarea class="in" data-cm="${p.id}" aria-label="Comentario" placeholder="Comentario para Diego (opcional)">${esc(S.cm[p.id])}</textarea></div>`}
+ if(p.items||p.qs){const st=S.st[p.id];h+=`<div class="ok-box"><p>${p.qs?'¿Lo demás de esta página está bien?':'¿Esta página está bien?'}</p><div class="chips"><button class="chip" data-st="ok" aria-pressed="${st==='ok'}">Está bien</button><button class="chip neg" data-st="no" aria-pressed="${st==='no'}">Hay que cambiar algo</button></div><textarea class="in" data-cm="${p.id}" aria-label="Comentario" placeholder="Comentario para Diego (opcional)">${esc(S.cm[p.id])}</textarea></div>`}
  if(p.id==='ok'){const pend=rev.filter(x=>!S.st[x.id]);
   h+=`<div class="sum">${rev.map(x=>{const st=S.st[x.id];return `<div><span class="dot${st==='ok'?' ok':st==='no'?' no':''}"></span>${esc(x.title)}</div>`}).join('')}</div>
   ${pend.length?`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">Páginas sin revisar: ${esc(pend.map(x=>x.nav).join(', '))}. Se copian igual.</div>`:''}
@@ -256,12 +273,13 @@ function render(){nav();const p=PAGES.find(x=>x.id===S.pg)||PAGES[0],i=PAGES.ind
 function go(id){S.pg=id;save();render();window.scrollTo({top:0})}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.closest('#panel')||b.id==='gear')return;const d=b.dataset;
  if(d.pg){go(d.pg);return}
- if(d.st){S.st[S.pg]=S.st[S.pg]===d.st?undefined:d.st}
+ if(d.qa){const x=S.qa[d.qa]||(S.qa[d.qa]={});x.v=x.v===d.v?'':d.v}
+ else if(d.st){S.st[S.pg]=S.st[S.pg]===d.st?undefined:d.st}
  else if(d.done){S.done=S.done===d.done?'':d.done}
  else if(b.id==='see'){const t=$('#ta');t.value=out();t.hidden=!t.hidden;return}
  else if(b.id==='cp'){const t=out(),ta=$('#ta'),m=$('#okm');ta.value=t;try{if(!navigator.clipboard)throw 0;await navigator.clipboard.writeText(t);m.textContent='Copiado. Péguelo en un correo o mensaje para Diego.';b.textContent='Copiado ✓'}catch(_){ta.hidden=false;ta.focus();ta.select();m.textContent='Seleccione el texto, cópielo y péguelo en un mensaje para Diego.'}return}
  else return;save();render()});
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.cm!==undefined)S.cm[d.cm]=t.value;else if(d.fin)S.fin=t.value;else return;save()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.cm!==undefined)S.cm[d.cm]=t.value;else if(d.qt!==undefined){(S.qa[d.qt]||(S.qa[d.qt]={})).t=t.value}else if(d.fin)S.fin=t.value;else return;save()});
 
 const AC=['#1a63c6','#1e5a38','#2d5f7a','#7a4b2d','#5b4a7a'],root=document.documentElement;
 let ac=ls.get('cons.ac2','#1a63c6'),mode=ls.get('cons.mode','');
