@@ -131,9 +131,6 @@ const PAGES=[
  {q:'Please provide details about why you left each of the above secondary/high schools.',a:'I have not left Nelson Academy. I am enrolled with Nelson Academy at the same time as Saint George Prep School, given that it follows an asynchronous format, and I expect to receive its diploma in 23 June 2027.'}],
  notes:[{t:'“Miama, FL” es como aparece la dirección de Nelson en la base de datos de Common App; no se puede editar. Antes, en esta página estaba guardada American School of Tampico (donde Diego estudió hasta 8º), escondida detrás del “0”; se reemplazó por Nelson. El cuadro de explicación es obligatorio aunque Diego no haya dejado la escuela.'}]},
 
-{id:'col',g:'Education',nav:'Colleges & Universities',title:'Colleges & Universities',
- items:[{q:'If you have ever taken coursework at a college or university, please indicate the number of colleges.',a:'0'}]},
-
 {id:'grd',g:'Education',nav:'Grades',title:'Grades',
  items:[
  {q:'Graduating class size (approx.)',a:'53'},
@@ -141,10 +138,13 @@ const PAGES=[
  {q:'GPA Scale reporting',a:'10'},
  {q:'Cumulative GPA',a:'9.6'},
  {q:'GPA weighting',a:'Unweighted'}],
- notes:[{t:'Estos datos deben coincidir con lo que su School Report diga.'},
- {u:1,h:'El promedio de 9.6 no coincide con las boletas',t:'Recalculamos el promedio con las calificaciones de las dos boletas de Diego (el registro SICEMS del 16/12/2026 y la Academic Transcript del 18/12/2026, leídas de fotos, calificación por calificación). Con el bachillerato completo no sale 9.6: ese número solo sale si se promedian únicamente los 9 cursos AP de DLX.<div class="tw"><table class="tbl"><thead><tr><th>Qué se promedió</th><th style="text-align:right">Cursos</th><th style="text-align:right">Promedio</th></tr></thead><tbody><tr><td>Bachillerato, 4 semestres (SICEMS)</td><td style="text-align:right">38</td><td style="text-align:right">9.76</td></tr><tr><td>Bachillerato + los 9 cursos AP de DLX</td><td style="text-align:right">47</td><td style="text-align:right">9.72</td></tr><tr><td>Solo los 9 cursos AP de DLX</td><td style="text-align:right">9</td><td style="text-align:right">9.58</td></tr></tbody></table></div>¿Con qué número saldrá su School Report y cómo lo calculan (¿incluyen los AP de DLX?)? Este campo debe coincidir con ese número; hasta que usted lo confirme, no lo cambiamos.'},
- {h:'Una calificación distinta entre las dos boletas',t:'Humanidades I (1er semestre; “Humanities I” en inglés): el SICEMS dice <b>9.8</b> y la Academic Transcript dice <b>8.7</b>. El resto de las calificaciones coincide en los dos documentos. Esa sola diferencia mueve el promedio unas 3 centésimas (por ejemplo, 9.76 pasaría a 9.73 con 8.7). ¿Cuál es la correcta? Conviene corregir la boleta que esté mal antes de enviar el School Report.'},
- {t:'Lo que las boletas no permiten verificar: el tamaño del grupo (53) y que no se reporte ranking; esos datos los tiene la escuela. La escala de 10 y “Unweighted” sí son consistentes con las boletas: todas las calificaciones están sobre 10 y ningún curso suma puntos extra.'}]},
+ pre:[{t:'Estos datos deben coincidir con lo que su School Report diga.'},
+ {u:1,h:'El promedio de 9.6 no coincide con las boletas',t:'Recalculamos el promedio con las calificaciones de las dos boletas de Diego (el registro SICEMS del 16/12/2026 y la Academic Transcript del 18/12/2026, leídas de fotos, calificación por calificación). Con el bachillerato completo no sale 9.6: ese número solo sale si se promedian únicamente los 9 cursos AP de DLX.<div class="tw"><table class="tbl"><thead><tr><th>Qué se promedió</th><th style="text-align:right">Cursos</th><th style="text-align:right">Promedio</th></tr></thead><tbody><tr><td>Bachillerato, 4 semestres (SICEMS)</td><td style="text-align:right">38</td><td style="text-align:right">9.76</td></tr><tr><td>Bachillerato + los 9 cursos AP de DLX</td><td style="text-align:right">47</td><td style="text-align:right">9.72</td></tr><tr><td>Solo los 9 cursos AP de DLX</td><td style="text-align:right">9</td><td style="text-align:right">9.58</td></tr></tbody></table></div>Este campo debe coincidir con el número de su School Report; hasta que usted lo confirme, no lo cambiamos.'},
+ {h:'Una calificación distinta entre las dos boletas',t:'Humanidades I (1er semestre; “Humanities I” en inglés): el SICEMS dice <b>9.8</b> y la Academic Transcript dice <b>8.7</b>. El resto de las calificaciones coincide en los dos documentos. Esa sola diferencia mueve el promedio unas 3 centésimas (por ejemplo, 9.76 pasaría a 9.73 con 8.7). Conviene corregir la boleta que esté mal antes de enviar el School Report.'},
+ {t:'Lo que las boletas no permiten verificar: el tamaño del grupo (53) y que no se reporte ranking; esos datos los tiene la escuela. La escala de 10 y “Unweighted” sí son consistentes con las boletas: todas las calificaciones están sobre 10 y ningún curso suma puntos extra.'}],
+ qs:[
+ {id:'gpa',h:'¿Qué promedio (GPA) llevará su School Report?',t:'Con este número también llenaremos el registro STARS de NYU, que ya está capturado y no se enviará hasta que usted conteste.',o:['Se queda 9.6','Es el de las boletas (9.72 a 9.76)','Es otro número'],ph:'Número exacto, y si incluye o no los AP de DLX (opcional)'},
+ {id:'hum',h:'Humanidades I, 1er semestre: ¿cuál calificación es la correcta?',t:'El SICEMS dice 9.8 y la Academic Transcript dice 8.7.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario (opcional)'}]},
 
 {id:'crs',g:'Education',nav:'Current or Most Recent Year Courses',title:'Current or Most Recent Year Courses',main:1,
  items:[
@@ -171,15 +171,6 @@ const PAGES=[
 {id:'hon',g:'Education',nav:'Honors',title:'Honors',
  items:[{q:'Do you wish to report any honors related to your academic achievements beginning with the ninth grade or international equivalent?',a:'No'}]},
 
-{id:'cbo',g:'Education',nav:'Community-Based Organizations',title:'Community-Based Organizations',
- items:[{q:'Indicate the number of community programs or organizations that have provided you with free assistance in your application process.',a:'0'}]},
-
-{id:'fut',g:'Education',nav:'Future Plans',title:'Future Plans',
- items:[
- {q:'When do you plan to start college?',a:'2026 or 2027'},
- {q:'Highest degree you intend to earn',a:"Master's (MA, MS)"},
- {q:'Career interest',a:'Business owner or proprietor'}]},
-
 {id:'tst',g:'Testing',nav:'Tests Taken',title:'Tests Taken',
  items:[
  {q:'In addition to sending official score reports as required by colleges, do you wish to self-report scores or future test dates for any of the following standardized tests: ACT, SAT/SAT Subject, AP, IB, Cambridge, TOEFL, PTE Academic, IELTS, and Duolingo English Test?',a:'Yes'},
@@ -195,22 +186,7 @@ const PAGES=[
  {q:'Counselor Recommendation',a:'Submitted : 10/19/2026'},
  {q:'Optional Report',a:''},{q:'Optional Report 2',a:''},{q:'Mid Year Report',a:''},{q:'Final Report',a:''}],
  notes:[{u:1,h:'El School Report no aparece como enviado',t:'En las cinco universidades dice “Not Started”. Es el formulario que acompaña al transcript, el perfil escolar y los datos de Grades, así que sin él la solicitud queda incompleta. Si usted ya lo mandó por otra vía, o lo dejó a medias en su cuenta de Common App, avíseme para entender qué pasa. Las fechas límite empiezan el 1 de enero.'},
- {t:'Rice se agregó a la lista después de su revisión anterior; su fecha límite es el 4 de enero. Como acordamos, el Mid Year Report va en enero, y ahí (o en el Optional Report) usted incluirá los AP que Diego terminó después del 19 de octubre. Además, NYU pide a Diego llenar STARS (un registro de calificaciones) con su transcript; ya está capturado y las dudas están en la página “NYU: STARS”.'}]},
-
-{id:'stars',g:'Universidades',nav:'NYU: STARS',title:'NYU: STARS (registro de calificaciones)',main:1,
- lead:'NYU pide que Diego llene STARS, un registro de calificaciones que se captura a mano a partir de las boletas. Ya está capturado, pero todavía no se envía. Abajo hay 6 preguntas cortas para usted: toque una opción y, si quiere, agregue un comentario.',
- pre:[
- {u:1,h:'Todavía no se ha enviado',t:'Una vez enviado, STARS ya no se puede modificar, y NYU lo compara después con el transcript oficial. Por eso no lo enviamos hasta que usted conteste las preguntas de abajo. Mientras tanto todo se puede editar.'},
- {h:'Lo que ya está capturado',t:'Se capturó con las dos boletas de Diego (el registro SICEMS del 16/12/2026 y la Academic Transcript del 18/12/2026), leídas de fotos.<div class="tw"><table class="tbl"><thead><tr><th>Escuela</th><th style="text-align:right">Cursos</th><th>Qué incluye</th></tr></thead><tbody><tr><td>Saint George Prep School</td><td style="text-align:right">38</td><td>Los 4 semestres del bachillerato (2024-25 y 2025-26), con GPA sin ponderar 9.6 (provisional), sin GPA ponderado y sin ranking</td></tr><tr><td>Nelson Academy</td><td style="text-align:right">9</td><td>Los 9 cursos AP, de año completo, sin GPA ni ranking reportados</td></tr></tbody></table></div>'}],
- qs:[
- {id:'gpa',h:'¿Qué promedio (GPA) llevará su School Report?',t:'En la Common App está 9.6, y en STARS puse 9.6 de forma provisional. Pero con las boletas sale entre 9.72 y 9.76 (9.6 solo sale si se promedian únicamente los 9 AP de DLX; ver la página Grades).',o:['Se queda 9.6','Es el de las boletas (9.72 a 9.76)','Es otro número'],ph:'Número exacto, y si incluye o no los AP de DLX'},
- {id:'hum',h:'Humanidades I, 1er semestre: ¿cuál calificación es la correcta?',t:'El SICEMS dice 9.8 y la Academic Transcript dice 8.7. En STARS capturé 8.7. El resto de las calificaciones coincide en las dos boletas.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario'},
- {id:'esc',h:'¿La escuela tiene una equivalencia oficial de números a letras?',t:'STARS pide cómo se convierten las calificaciones numéricas a letras (por ejemplo, 9 a 10 = A). Si no existe, lo dejamos sin llenar.',o:['Sí, existe','No existe'],ph:'Si existe, escríbala (por ejemplo, 9 a 10 = A, 8 a 8.9 = B)'},
- {id:'con',h:'¿Quiere que su nombre y contacto aparezcan en STARS?',t:'STARS tiene una sección para el consejero. Por ahora está vacía.',o:['Sí, con mi nombre y contacto','Prefiero que no aparezca'],ph:'Nombre y correo como quiere que aparezcan (si dijo que sí)'},
- {id:'idi',h:'¿En qué idioma se imparten las materias?',t:'STARS pide el idioma de cada curso. Puse español en las materias del bachillerato, e inglés en English I a IV y en los AP.',o:['Está bien así','Hay que cambiarlo'],ph:'Cuáles cambian y a qué idioma'},
- {id:'f23',h:'¿Qué pasó en el ciclo 2023-24?',t:'La Common App dice que Diego entró a Saint George en agosto de 2023, pero las boletas empiezan en agosto de 2024, y ese ciclo quedó vacío en STARS.',o:['Hay boleta de 2023-24','No, debe quedar vacío','La fecha de entrada es otra'],ph:'Aclaración (por ejemplo, la fecha correcta de entrada)'}],
- notes:[
- {h:'Decisiones que tomamos por falta de datos',t:'<ul><li><b>Sistema educativo.</b> STARS no tiene la opción México, así que elegí “Bachiller / Bachillerato”, la más cercana.</li><li><b>Nombres de las materias.</b> STARS obliga a elegir un título genérico de su lista, y los nuestros son aproximaciones (por ejemplo, English I/II quedó como “English 2”, y Pensamiento Matemático como “Integrated Algebra/Geometry” y después “Advanced Math”). El nombre real de cada materia sí se escribió completo.</li><li><b>Materias de dos semestres.</b> Las que van en pares (I/II) se capturaron como un solo curso con una calificación por semestre. Tampoco se capturó el semestre actual, que aún no tiene calificaciones.</li><li><b>Nelson Academy.</b> No está en la base de datos de STARS (ni por su código 650667 ni por su nombre), así que se agregó a mano como escuela “sin lista”; en el resumen aparece su dirección de Miami con el estado como “Fo”. STARS solo ofrece el ciclo 2026-27 para Nelson, y ahí quedaron los 9 AP.</li></ul>'}]},
+ {t:'Rice se agregó a la lista después de su revisión anterior; su fecha límite es el 4 de enero. Como acordamos, el Mid Year Report va en enero, y ahí (o en el Optional Report) usted incluirá los AP que Diego terminó después del 19 de octubre. Además, NYU pide a Diego llenar STARS (un registro de calificaciones) con su transcript; ya está capturado y no se enviará hasta que usted conteste las dos preguntas del final de la página Grades.'}]},
 
 {id:'dis',g:'Universidades',nav:'Preguntas de disciplina',title:'Preguntas de disciplina',
  src:'Harvard (Other Information), Yale (Additional Questions) y Rice (Additional Background Information)',
