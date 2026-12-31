@@ -89,7 +89,7 @@ textarea.in{width:100%;min-height:76px;margin-top:10px;padding:10px 12px;border-
 <body>
 <div class="shell">
 <aside class="card">
-  <div class="brand"><small>Copia para confirmar · 18 dic 2026 · actualizada 24 dic</small><b>Common App de Diego (Ham)</b></div>
+  <div class="brand"><small>Copia para confirmar · actualizada 31 dic 2026</small><b>Common App de Diego (Ham)</b></div>
   <nav id="nav" aria-label="Secciones"></nav>
   <div class="tools"><button id="gear" aria-expanded="false">Apariencia</button>
   <div id="panel">
@@ -106,21 +106,21 @@ textarea.in{width:100%;min-height:76px;margin-top:10px;padding:10px 12px;border-
    n: note from Claude (u = urgent) */
 const PAGES=[
 {id:'hola',g:'Inicio',nav:'Para usted',title:'Hola, Andrea',
- lead:'Gracias por sus respuestas. Con ellas terminé de llenar mi Common App, y esta es una copia de cómo quedó, para que la revise y me confirme que su parte está concluida. Las preguntas y respuestas están copiadas tal cual aparecen hoy en la aplicación, en inglés.',
+ lead:'Gracias por sus respuestas. Con ellas terminé de llenar mi Common App, y esta es una copia de cómo está hoy, 31 de diciembre, para que la revise cuando pueda y me confirme su parte. Las preguntas y respuestas están copiadas tal cual aparecen hoy en la aplicación, en inglés.',
  info:[
  '<b>Cómo usarla:</b> en cada página, toque “Está bien” o “Hay que cambiar algo” (con un comentario), y conteste las tarjetas de preguntas tocando una opción; el comentario es opcional. Así no tendremos que volver a preguntarle. Al final, en <b>Confirmar</b>, hay un botón que copia todo como texto para que me lo mande por correo o mensaje.',
  '<b>Una aclaración:</b> los recuadros azules que dicen <b>“Nota de Claude”</b> los escribió Claude, el asistente de inteligencia artificial con el que preparé esto. Son observaciones suyas, no mías ni de la escuela. Los recuadros rojos son lo más urgente.',
- '<b>Fechas límite (Regular Decision)</b><dl class="dl"><dt>1 ene 2027</dt><dd>Harvard y Columbia</dd><dt>2 ene 2027</dt><dd>Yale</dd><dt>5 ene 2027</dt><dd>NYU</dd></dl>'],
- notes:[{u:1,h:'Qué cambió el 24 de diciembre',t:'El 23 de diciembre IHS mandó el transcript oficial de Diego, con copia a usted. Con él se actualizó la Common App y esta copia:<ul><li><b>Grades:</b> el GPA pasó de 9.6 sobre 10 a <b>3.98 sobre 4.0</b>.</li><li><b>Courses:</b> ahora son <b>15 materias</b> (se agregó AP Statistics), todas en First Semester.</li><li><b>Transcript:</b> trae errores y no está firmado, así que conviene no subirlo todavía. La lista está en “Sus formularios”.</li></ul>'},
- {u:1,h:'Lo más urgente: el School Report',t:'En las cuatro universidades, el School Report aparece como <b>“Not Started”</b> en mi cuenta. En la revisión usted contestó “Entregado”; lo que sí figura como entregado es su Counselor Recommendation (19/10/2026). Está en la página “Sus formularios”.'}]},
+ '<b>Fechas límite (Regular Decision)</b><dl class="dl"><dt>1 ene 2027</dt><dd>Harvard</dd><dt>2 ene 2027</dt><dd>Yale</dd><dt>5 ene 2027</dt><dd>NYU</dd></dl>'],
+ notes:[{h:'Qué cambió desde la versión del 24 de diciembre',t:'<ul><li><b>Transcript:</b> IHS ya mandó la versión corregida y firmada, con fecha <b>29 de diciembre</b> y copia a usted. Es la única que se debe usar.</li><li><b>Grades:</b> el GPA volvió a <b>9.6 sobre 10</b>, el que usted dio.</li><li><b>Courses:</b> ahora son <b>12 materias</b>, todas de Saint George. Los nueve AP de Nelson pasaron a Additional Information.</li><li><b>Graduación:</b> julio de 2027. Diego ya no aplica a Columbia.</li></ul>'},
+ {u:1,h:'Lo principal: el School Report',t:'En las tres universidades sigue apareciendo como <b>“Not Started”</b> (revisado el 31 de diciembre). No hace falta enviarlo hoy: puede llegar en enero, después de las fechas límite. Está en la página “Sus formularios”.'}]},
 
 {id:'cur',g:'Education',nav:'Current or Most Recent Secondary/High School',title:'Current or Most Recent Secondary/High School',
  items:[
- {q:'Current or most recent secondary/high school',a:'Saint George Prep School\nVillas del Refugio\n#159\nHeroica Matamoros, Tamaulipas 87400\nMexico\nIndependent'},
+ {q:'Current or most recent secondary/high school',a:'Saint George Prep School\nCalle Lilas 16\nCol. Jardín\nHeroica Matamoros, Tamaulipas 87330\nMexico\nIndependent'},
  {q:'Date of entry',a:'August 2023'},
  {q:'Is this a boarding school?',a:'No'},
  {q:'Did or will you graduate from this school?',a:'Yes'},
- {q:'Graduation date',a:'June 2027'},
+ {q:'Graduation date',a:'July 2027'},
  {q:'Please indicate if any of these options will have affected your progression through or since secondary/high school. Check all that apply.',a:'No change in progression'}]},
 
 {id:'oth',g:'Education',nav:'Other Secondary/High Schools',title:'Other Secondary/High Schools',
@@ -128,29 +128,29 @@ const PAGES=[
  {q:'If you have attended any secondary/high schools not listed in the previous section, please indicate the number of schools.',a:'1'},
  {q:'Secondary/high school 2',a:'Nelson Academy\n66 W Flagler Street\nSuite 900\nMiama, FL 33130\nUSA\nCEEB Code : 650667'},
  {q:'Secondary/high school 2 from date',a:'April 2026'},
- {q:'Secondary/high school 2 to date',a:'June 2027'},
- {q:'Please provide details about why you left each of the above secondary/high schools.',a:'I have not left Nelson Academy. I am enrolled with Nelson Academy at the same time as Saint George Prep School, given that it follows an asynchronous format, and I expect to receive its diploma in 23 June 2027.'}],
+ {q:'Secondary/high school 2 to date',a:'July 2027'},
+ {q:'Please provide details about why you left each of the above secondary/high schools.',a:'I have not left Nelson Academy. I am enrolled with Nelson Academy at the same time as Saint George Prep School, given that it follows an asynchronous format, and I expect to receive its diploma once my final Saint George credits are transferred.'}],
  notes:[{t:'“Miama, FL” es como aparece la dirección de Nelson en la base de datos de Common App; no se puede editar. Antes, en esta página estaba guardada American School of Tampico (donde Diego estudió hasta 8º), escondida detrás del “0”; se reemplazó por Nelson. El cuadro de explicación es obligatorio aunque Diego no haya dejado la escuela.'}]},
 
 {id:'grd',g:'Education',nav:'Grades',title:'Grades',
  items:[
  {q:'Graduating class size (approx.)',a:'53'},
  {q:'Class rank reporting',a:'None'},
- {q:'GPA Scale reporting',a:'4'},
- {q:'Cumulative GPA',a:'3.98'},
+ {q:'GPA Scale reporting',a:'10'},
+ {q:'Cumulative GPA',a:'9.6'},
  {q:'GPA weighting',a:'Unweighted'}],
  pre:[{t:'Estos datos deben coincidir con lo que su School Report diga.'},
- {u:1,h:'El GPA ahora es 3.98 sobre 4.0',t:'Sale del transcript que IHS mandó el 23 de diciembre. Antes decía 9.6 sobre 10, un número que no salía de las boletas completas. Dos cosas que revisar:<ul><li><b>El School Report debe llevar el mismo número y la misma escala.</b> Si la escuela lo reporta sobre 10, las boletas dan 9.76 (solo bachillerato, 38 cursos) o 9.72 (con los 9 AP de Nelson).</li><li><b>El 3.98 puede bajar a 3.97.</b> El transcript le pone 10 créditos a una materia, que parece un error de captura. Con 1.0 o 0.5 créditos, el GPA da 3.97.</li></ul>'},
- {h:'Humanidades I: el transcript apunta a 9.8',t:'En el 1er semestre, el SICEMS dice <b>9.8</b> y la Academic Transcript del 18/12/2026 dice <b>8.7</b>. El transcript de IHS dice <b>98</b>, igual que el SICEMS, así que el 8.7 parece ser el error.'},
+ {h:'El GPA es 9.6 sobre 10',t:'Es el número que usted dio. Las boletas dan un poco más: <b>9.76</b> (solo bachillerato, 38 cursos) o <b>9.72</b> (con los 9 AP de Nelson). El 3.97 sobre 4.0 del transcript es el promedio de Nelson, no el de Saint George.'},
+ {h:'Humanidades I: el transcript apunta a 9.8',t:'En el 1er semestre, el SICEMS dice <b>9.8</b> y la Academic Transcript del 18/12/2026 dice <b>8.7</b>. El transcript corregido del 29 de diciembre dice <b>98</b>, en línea con el SICEMS, así que el 8.7 parece ser el error.'},
  {t:'Lo que ninguno de estos documentos permite verificar: el tamaño del grupo (53) y que no se reporte ranking; esos datos los tiene la escuela.'}],
  qs:[
- {id:'gpa2',h:'¿Su School Report llevará el GPA de 3.98 sobre 4.0?',t:'La Common App y el School Report deben coincidir. Este número también se usará en el registro STARS de NYU, que no se enviará hasta que usted conteste.',o:['Sí, 3.98 sobre 4.0','No, irá sobre 10','Es otro número'],ph:'Número exacto y escala, si no es 3.98 (opcional)'},
- {id:'hum',h:'Humanidades I, 1er semestre: ¿confirma que la correcta es 9.8?',t:'El SICEMS dice 9.8 y el transcript de IHS dice 98. Solo la Academic Transcript dice 8.7.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario (opcional)'},
+ {id:'gpa3',h:'¿Su School Report llevará el GPA de 9.6 sobre 10?',t:'La Common App y el School Report deben coincidir. Este número también se usará en el registro STARS de NYU.',o:['Sí, 9.6 sobre 10','No, es otro número'],ph:'Número exacto y escala, si no es 9.6 (opcional)'},
+ {id:'hum',h:'Humanidades I, 1er semestre: ¿confirma que la correcta es 9.8?',t:'El SICEMS dice 9.8 y el transcript del 29 de diciembre dice 98. Solo la Academic Transcript dice 8.7.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario (opcional)'},
  {id:'grp',h:'¿Son correctos el tamaño del grupo (53) y que no se reporte ranking?',t:'Estos datos no se pueden verificar con las boletas; solo los tiene la escuela.',o:['Sí, son correctos','Hay que corregir algo'],ph:'Qué hay que corregir (opcional)'}]},
 
 {id:'crs',g:'Education',nav:'Current or Most Recent Year Courses',title:'Current or Most Recent Year Courses',main:1,
  items:[
- {h:'Please list all courses you are taking this academic year. If you are not currently enrolled, please list courses from your most recent academic year.',q:'How many courses would you like to report?',a:'15'},
+ {h:'Please list all courses you are taking this academic year. If you are not currently enrolled, please list courses from your most recent academic year.',q:'How many courses would you like to report?',a:'12'},
  {q:'Please select the course scheduling system your institution is using.',a:'Semester'},
  {table:[
  ['History','History/Social Science','Regular/Standard','First Semester'],
@@ -164,15 +164,9 @@ const PAGES=[
  ['Spanish','Foreign/World Language','Regular/Standard','First Semester'],
  ['English','Foreign/World Language','Regular/Standard','First Semester'],
  ['French','Foreign/World Language','Regular/Standard','First Semester'],
- ['Health','Physical Education/Health','Regular/Standard','First Semester'],
- ['AP Calculus AB','Calculus','Advanced Placement (AP)','First Semester'],
- ['AP Macroeconomics','History/Social Science','Advanced Placement (AP)','First Semester'],
- ['AP Statistics','Math (Other)','Advanced Placement (AP)','First Semester']]}],
- notes:[{u:1,h:'Esta página no sigue al pie de la letra su respuesta',t:'Usted indicó reportar todos los semestres hasta 11º (35 materias). La aplicación solo permite <b>15 cursos como máximo</b> y pide <b>los de este año escolar</b>, así que no cabían. Diego decidió reportar solo este año: las 12 materias del 5º semestre, traducidas al inglés y en Regular/Standard, más tres cursos AP de Nelson de este año. Con eso se llenan los 15 lugares, y <b>AP Microeconomics, AP Psychology y AP US Government no cupieron</b>. Los semestres anteriores y esos tres cursos los verán las universidades en el transcript.'},
- {t:'Para que usted lo verifique:<ul><li>Usted solo definió el área de los idiomas (Foreign/World Language). Las demás áreas las asignó Claude.</li><li>Los nombres salen de las notas de Diego en Notion, traducidos; no los cotejamos con la boleta oficial.</li><li>Los AP estaban en “Full Year” por suposición. Ahora están en First Semester, porque los registros de DLX los muestran terminados a más tardar a fines de noviembre.</li></ul>'}],
- qs:[
- {id:'rep',h:'¿Calculus y Economics de St. George son las mismas clases que AP Calculus AB y AP Macroeconomics de Nelson?',t:'Si son las mismas, están repetidas en la lista, y quitar una dejaría lugar para AP Microeconomics.',o:['Son las mismas','Son clases distintas'],ph:'Comentario (opcional)'},
- {id:'sem',h:'¿Agregamos ya las materias del 6º semestre?',t:'Su respuesta anterior decía “se reportan como quinto semestre”. Aún no tenemos la lista del 6º.',o:['No, se quedan como 5º semestre','Sí, agregarlas'],ph:'Si dijo que sí: cuáles son las materias'}]},
+ ['Health','Physical Education/Health','Regular/Standard','First Semester']]}],
+ notes:[{h:'Por qué solo aparecen 12 materias',t:'La aplicación pide <b>solo las materias de este año escolar</b>, así que los semestres anteriores no van aquí; las universidades los verán en el transcript. Los nueve AP de Nelson ya están terminados y aparecen en Additional Information, donde también se explica que el horario del 6º semestre aún no se ha publicado.'},
+ {t:'Para que usted lo verifique:<ul><li>Usted solo definió el área de los idiomas (Foreign/World Language). Las demás áreas las asignó Claude.</li><li>Los nombres salen de las notas de Diego en Notion, traducidos; no los cotejamos con la boleta oficial.</li></ul>'}]},
 
 {id:'hon',g:'Education',nav:'Honors',title:'Honors',
  items:[{q:'Do you wish to report any honors related to your academic achievements beginning with the ninth grade or international equivalent?',a:'No'}]},
@@ -180,32 +174,32 @@ const PAGES=[
 {id:'tst',g:'Testing',nav:'Tests Taken',title:'Tests Taken',
  items:[
  {q:'In addition to sending official score reports as required by colleges, do you wish to self-report scores or future test dates for any of the following standardized tests: ACT, SAT/SAT Subject, AP, IB, Cambridge, TOEFL, PTE Academic, IELTS, and Duolingo English Test?',a:'Yes'},
- {q:'Indicate all tests you wish to report. Be sure to include tests you expect to take in addition to tests you have already taken.',a:'SAT Tests'},
+ {q:'Indicate all tests you wish to report. Be sure to include tests you expect to take in addition to tests you have already taken.',a:'SAT Tests, Duolingo English Test'},
  {q:'International applicants: Is promotion within your educational system based upon standard leaving examinations given at the end of lower and/or senior secondary school by a state or national leaving examinations board? (Students studying in the US typically answer no to this question.)',a:'No'}],
  notes:[{t:'No hay calificaciones de exámenes AP: Nelson no ofrece los exámenes, solo los cursos.'}]},
 
 {id:'frm',g:'Universidades',nav:'Sus formularios',title:'Recommenders and FERPA: Counselor',main:1,
- src:'Igual en las cuatro: Harvard, Yale, Columbia y NYU',
+ src:'Igual en las tres: Harvard, Yale y NYU',
  items:[
  {q:'Counselor',a:'Andrea Martínez\nSchool Counselor\nInvited on 09/21/2026'},
  {q:'School Report',a:'Not Started'},
  {q:'Counselor Recommendation',a:'Submitted : 10/19/2026'},
  {q:'Optional Report',a:''},{q:'Optional Report 2',a:''},{q:'Mid Year Report',a:''},{q:'Final Report',a:''}],
- notes:[{u:1,h:'El School Report no aparece como enviado',t:'En las cuatro universidades dice “Not Started”. Es el formulario que acompaña al transcript, el perfil escolar y los datos de Grades, así que sin él la solicitud queda incompleta. Si usted ya lo mandó por otra vía, o lo dejó a medias en su cuenta de Common App, avíseme para entender qué pasa. Las fechas límite empiezan el 1 de enero.'},
- {u:1,h:'No conviene subir todavía el transcript del 23 de diciembre',t:'El propio documento dice que no es oficial sin la firma de un funcionario escolar, y no la trae. Además hay datos por corregir:<div class="tw"><table class="tbl"><thead><tr><th>Dato</th><th>El transcript dice</th><th>Debería decir</th></tr></thead><tbody><tr><td>Fecha de graduación</td><td>16/12/2026</td><td>Junio de 2027</td></tr><tr><td>Grado</td><td>11</td><td>12</td></tr><tr><td>Ent. &amp; Small Business Admin</td><td>10.0 créditos</td><td>1.0 o 0.5, por confirmar</td></tr><tr><td>AP US Government</td><td>92</td><td>97 en el reporte del 10/12</td></tr><tr><td>AP English Language</td><td>96</td><td>95 en el mismo reporte</td></tr><tr><td>AP US History</td><td>91</td><td>92 en el mismo reporte</td></tr><tr><td>AP English, US History y Human Geography</td><td>Ciclo 2026-27</td><td>2025-26 (terminados entre abril y junio de 2026)</td></tr><tr><td>Domicilio</td><td>San Pedro Garza García</td><td>Matamoros</td></tr></tbody></table></div>Las correcciones las hace IHS. Hasta el 24 de diciembre no se han solicitado; lo ideal es tener la versión corregida y firmada antes del 1 de enero.'},
- {t:'Como acordamos, el Mid Year Report va en enero, y ahí (o en el Optional Report) usted incluirá los AP que Diego terminó después del 19 de octubre. Además, NYU pide a Diego llenar STARS (un registro de calificaciones) con su transcript; ya está capturado y sus pendientes están en la página “NYU: STARS”.'}],
+ notes:[{u:1,h:'El School Report no aparece como enviado',t:'En las tres universidades dice “Not Started” (revisado el 31 de diciembre). Es el formulario que acompaña al transcript, el perfil escolar y los datos de Grades. <b>Puede llegar en enero</b>, después de las fechas límite. Si usted ya lo mandó por otra vía, o lo dejó a medias en su cuenta de Common App, avíseme para entender qué pasa.'},
+ {u:1,h:'Qué transcript usar: el del 29 de diciembre',t:'IHS le copió dos versiones. Se distinguen así:<div class="tw"><table class="tbl"><thead><tr><th></th><th>La correcta</th><th>La que tiene errores</th></tr></thead><tbody><tr><td>Archivo</td><td><b>OFFICIAL TRANSCRIPT - DIEGO DOMINGUEZ HAM</b></td><td>HDominguez - Final Transcript</td></tr><tr><td>Fecha del correo</td><td>29/12/2026</td><td>23/12/2026</td></tr><tr><td>Firma</td><td>Sí</td><td>No</td></tr><tr><td>Grado</td><td>12</td><td>11</td></tr><tr><td>Fecha de graduación</td><td>TBD (por definir)</td><td>16/12/2026</td></tr></tbody></table></div>Nelson pondrá la fecha de graduación cuando reciba las últimas boletas de 12º de Saint George.'}],
  qs:[
- {id:'srp',h:'¿En qué estado está el School Report?',t:'Aparece como “Not Started” en las cuatro universidades, y las fechas límite empiezan el 1 de enero.',o:['Ya lo envié','Lo envío antes del 1 de enero','Necesito ayuda para enviarlo'],ph:'Fecha en que lo envió o lo enviará (opcional)'},
- {id:'mid',h:'¿Enviará el Mid Year Report en enero, con los AP que Diego terminó después del 19 de octubre?',t:'Así quedamos antes. Solo confirmamos que sigue en pie.',o:['Sí','No, hay otro plan'],ph:'Comentario (opcional)'}]},
+ {id:'srp2',h:'¿En qué estado está el School Report?',t:'Aparece como “Not Started” en las tres universidades.',o:['Ya lo envié','Lo envío en enero','Necesito ayuda para enviarlo'],ph:'Fecha en que lo envió o lo enviará (opcional)'},
+ {id:'mid2',h:'¿Enviará el Mid Year Report cuando estén las calificaciones del primer semestre?',t:'Habíamos quedado en que sale en enero. Ahí también pueden ir las materias del 6º semestre.',o:['Sí, en enero','Sí, pero más tarde','No, hay otro plan'],ph:'Fecha aproximada, o comentario (opcional)'},
+ {id:'eur',h:'¿Podría darme mis calificaciones oficiales de 9º a 11º a más tardar el 15 de enero?',t:'Son para las universidades de Europa; la primera cierra en enero. Las del primer semestre de 12º pueden venir después, cuando ya sean definitivas.',o:['Sí, para el 15 de enero','Sí, pero más tarde','Necesito más información'],ph:'Fecha aproximada, o comentario (opcional)'}]},
 
 {id:'stars',g:'Universidades',nav:'NYU: STARS',title:'NYU: STARS (registro de calificaciones)',main:1,
- lead:'NYU pide que Diego llene STARS, un registro de calificaciones que se captura a mano a partir de las boletas. Ya está capturado con las dos boletas de Diego (38 cursos de Saint George y los 9 AP de Nelson), pero no se envía hasta que usted conteste. Quedan 4 detalles; su promedio y la calificación de Humanidades I (en la página Grades) se usarán aquí también.',
+ lead:'NYU pide que Diego llene STARS, un registro de calificaciones que se captura a mano a partir de las boletas. Ya está capturado con las dos boletas de Diego (38 cursos de Saint George y los 9 AP de Nelson), pero no se envía hasta que usted conteste. Quedan 4 detalles, y su promedio y la calificación de Humanidades I (en la página Grades) se usarán aquí también.',
  notes:[{u:1,h:'Una vez enviado, STARS ya no se puede modificar',t:'NYU lo compara después con el transcript oficial. Por eso, todo lo de abajo debe quedar resuelto antes de enviarlo.'}],
  qs:[
  {id:'esc',h:'¿La escuela tiene una equivalencia oficial de números a letras?',t:'STARS pide cómo se convierten las calificaciones numéricas a letras (por ejemplo, 9 a 10 = A).',o:['Sí, existe','No existe'],ph:'Si existe, escríbala (por ejemplo, 9 a 10 = A, 8 a 8.9 = B)'},
  {id:'con',h:'¿Quiere que su nombre y contacto aparezcan en STARS?',t:'STARS tiene una sección para el consejero. Por ahora está vacía.',o:['Sí, con mi nombre y contacto','Prefiero que no aparezca'],ph:'Nombre y correo como quiere que aparezcan (si dijo que sí)'},
  {id:'idi',h:'¿En qué idioma se imparten las materias?',t:'Puse español en las materias del bachillerato, e inglés en English I a IV y en los AP.',o:['Está bien así','Hay que cambiarlo'],ph:'Cuáles cambian y a qué idioma (opcional)'},
- {id:'f23b',h:'¿Son correctas las 10 materias de 2023-24 que trae el transcript?',t:'Las boletas empiezan en agosto de 2024, así que ese ciclo quedó vacío en STARS. El transcript de IHS sí lo trae, a nombre de Saint George: English I (100), Business Finance (100), Art I (97), Physical Education II (83), Integrated Math I (100), Chemistry (100), World History (97), Ethics I (100), Spanish I (97) y French I (100). Si son correctas, se agregan a STARS.',o:['Sí, son correctas','Hay que corregir algo','No, debe quedar vacío'],ph:'Qué hay que corregir (opcional)'}]},
+ {id:'f23b',h:'¿Son correctas las 10 materias de 2023-24 que trae el transcript?',t:'Las boletas empiezan en agosto de 2024, así que ese ciclo quedó vacío en STARS. El transcript del 29 de diciembre sí lo trae, a nombre de Saint George: English I (100), Business Finance (100), Art I (97), Physical Education II (83), Integrated Math I (100), Chemistry (100), World History (97), Ethics I (100), Spanish I (97) y French I (100). Si son correctas, se agregan a STARS.',o:['Sí, son correctas','Hay que corregir algo','No, debe quedar vacío'],ph:'Qué hay que corregir (opcional)'}]},
 
 {id:'dis',g:'Universidades',nav:'Preguntas de disciplina',title:'Preguntas de disciplina',
  src:'Harvard (Other Information) y Yale (Additional Questions)',
@@ -217,12 +211,9 @@ const PAGES=[
  items:[
  {h:'Harvard University · Academics',q:'If you listed any honors or awards in the Honors section of the Common Application, please provide a link to the honor/award if available.',a:''},
  {h:'Yale University · Academics',q:'Include scores from any additional standardized tests you wish to have considered (e.g. A-Levels, AIME, school leaving certificates). If your school makes predictions for A-Level or IB exams, note them here. Provide the name, score, and date (month and year) you completed or will complete the test.',a:''},
- {h:'Columbia University · Academics',q:'Optional: You may use the space below to list any additional results or predicted scores from academic examinations you have taken or plan to take. These exams may include International Baccalaureate, A Levels, school leaving exams/certificates, AIME, AMC 10, national exams or other results you would like for us to consider. Many students will not have additional information to share. If this is the case, the space below should be left blank.',a:''},
- {h:'Columbia University · Application Affirmations',q:'Per the Common App affirmations, I agree to notify Columbia Undergraduate Admissions immediately should there be any change to the information requested in this application. This includes, but is not limited to, current or most recent year coursework.',a:'Yes, I have read and understand this statement.'},
- {h:'Columbia University · Application Affirmations',q:'I certify that all secondary/high schools I have attended appear in the education section of the Common Application.',a:'Yes, I have read and understand this statement.'},
  {h:'New York University · Academics',q:'NYU requires a complete record of your secondary/high school education.',a:'I will list my current or most recent secondary/high school as well as all other secondary/high schools I have attended in the Common App Education section.'},
  {h:'New York University · Academics',q:'NYU requires the Self-reported Transcript and Academic Record System (STARS).',a:'I will obtain a copy of my high school transcript and complete the STARS.'}],
- notes:[{t:'Las de Yale y Columbia quedaron en blanco, como usted indicó (no hay certificado adicional al kárdex). Honors está en “No”, así que el enlace de Harvard también queda en blanco.'}]},
+ notes:[{t:'La de Yale quedó en blanco, como usted indicó (no hay certificado adicional al kárdex). Honors está en “No”, así que el enlace de Harvard también queda en blanco.'}]},
 
 {id:'ok',g:'Confirmar',nav:'Confirmar y enviar',title:'Confirmar y enviar'}
 ];
@@ -230,7 +221,7 @@ const PAGES=[
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let S=ls.get('snap.v1',null)||{pg:'hola',st:{},cm:{},fin:'',done:''};S.qa=S.qa||{};if(!S.d24){['grd','crs','frm','stars'].forEach(k=>delete S.st[k]);S.d24=1}
+let S=ls.get('snap.v1',null)||{pg:'hola',st:{},cm:{},fin:'',done:''};S.qa=S.qa||{};if(!S.d31){['cur','oth','grd','crs','tst','frm','stars'].forEach(k=>delete S.st[k]);S.done='';S.d31=1}
 const save=()=>ls.set('snap.v1',S);
 const rev=PAGES.filter(p=>p.items||p.qs);
 
