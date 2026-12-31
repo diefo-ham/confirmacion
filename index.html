@@ -20,7 +20,7 @@ h1,h2{font-family:Literata,Georgia,serif;font-weight:500;margin:0;line-height:1.
 button,textarea,input{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid var(--act);outline-offset:3px}
-#sky{position:relative;height:clamp(200px,31vh,290px);overflow:hidden;background:linear-gradient(#0a1420,#12302c 62%,#28533f);transition:height .5s}
+#sky{position:relative;height:clamp(170px,25vh,250px);overflow:hidden;background:linear-gradient(#0a1420,#12302c 62%,#28533f);transition:height .5s}
 .start #sky{height:clamp(300px,48vh,440px)}
 #sky canvas{position:absolute;inset:0;width:100%;height:100%}
 #sky svg{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);overflow:visible}
@@ -37,11 +37,18 @@ h1{font-size:36px}h2{font-size:27px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 24px;margin-top:22px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600;text-decoration:none}
 .opts{display:grid;gap:10px;margin-top:22px}
 .o{min-height:54px;padding:12px 20px;border-radius:18px;text-align:left;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
-.o:hover{box-shadow:inset 0 0 0 1.5px var(--act)}
+@media(hover:hover){.o:hover{box-shadow:inset 0 0 0 1.5px var(--act)}}
 .o[aria-pressed=true]{background:#ffe3a1;color:#2b2010;box-shadow:inset 0 0 0 1.5px #d9a648}
-.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.f div{padding:12px 8px;border-radius:16px;background:var(--soft);text-align:center;font-size:14px;line-height:1.3;color:var(--mute)}
-.f b{display:block;font:500 25px/1.2 Literata,Georgia,serif;color:var(--ink)}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.v div{padding:13px 12px 14px;border-radius:18px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.35;color:var(--mute)}
+.v i{display:block;font-style:normal;color:var(--ink);font-weight:500}
+.v b{display:block;font:500 33px/1.25 Literata,Georgia,serif;color:var(--ink)}.v b.w{font-size:23px;line-height:1.5}
+.v .ok{box-shadow:inset 0 0 0 1.5px light-dark(#3f7d57,#6fae86)}.v .ok b{color:light-dark(#1e5a38,#9fd0b0)}
+.v .no{box-shadow:inset 0 0 0 1.5px light-dark(#c0563f,#d9765f)}.v .no b{color:light-dark(#9c3521,#f2a08c)}
+h3{font-size:18px;font-weight:600;margin:18px 0 0}h3+.opts{margin-top:12px}
+main>*{animation:in .45s both}main>:nth-child(3){animation-delay:.12s}main>:nth-child(4){animation-delay:.24s}main>:nth-child(n+5){animation-delay:.36s}
+.still main>*{animation:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .x{margin-top:14px;display:grid;gap:8px}
 .x textarea,.x input{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
 .x textarea{min-height:84px;resize:vertical}
@@ -58,11 +65,11 @@ h1{font-size:36px}h2{font-size:27px}
 footer{max-width:560px;margin:0 auto;padding:14px 26px 30px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
 [hidden]{display:none!important}
 @media(max-width:600px){main{padding:28px 20px 22px;border-radius:26px 26px 0 0;box-shadow:none}h1{font-size:33px}h2{font-size:25px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#bug{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="start">
-<div id="sky"><canvas id="cv" aria-hidden="true"></canvas><svg id="vine" viewBox="0 0 400 300" role="group" aria-label="Seis uvas, una por pregunta"></svg></div>
+<div id="sky"><canvas id="cv" aria-hidden="true"></canvas><svg id="vine" viewBox="0 -16 400 284" role="group" aria-label="Seis uvas, una por pregunta"></svg></div>
 <main id="m" tabindex="-1" aria-live="polite"></main>
 <footer><span>Hecho por Diego con ayuda de Claude</span><button class="lk" id="lt" style="margin:0"></button></footer>
 <script>
@@ -70,21 +77,34 @@ footer{max-width:560px;margin:0 auto;padding:14px 26px 30px;display:flex;justify
 const MAT=['Historia','Física','Cálculo','Marketing','Arte','Finanzas','Economía','Socioemocional','Español','Inglés','Francés','Salud'];
 /* o: opciones; una opción con x abre un cuadro ('t' texto, 'm' las 12 materias) */
 const Q=[
-{id:'mat',s:'Nombres oficiales',h:'¿Cómo se llaman oficialmente mis materias de este año?',p:'Las necesito como salen en la boleta. Lo más fácil es una foto de la lista.',n:'Me sirven más antes del 5 de enero, pero si no se puede, no pasa nada.',
- o:[['Le mando una foto por WhatsApp'],['Las escribo aquí','m'],['Se las doy al regresar']]},
-{id:'srp',s:'School Report',h:'¿Cuándo podría enviar el School Report?',p:'En Common App sigue como “Not Started” en Harvard, Yale y NYU. Puede llegar en enero, después de las fechas límite.',
- o:[['En enero, al regresar'],['Ya lo envié'],['Necesito ayuda con esto','t','¿En qué le ayudo?']]},
-{id:'tra',s:'Transcript',h:'¿Usamos el transcript del 29 de diciembre?',p:'IHS le mandó dos. El del 29 es el correcto: viene firmado y dice 12.º grado. El del 23, “Final Transcript”, trae errores.',
- o:[['Sí, el del 29'],['No lo encuentro, reenvíemelo']]},
-{id:'dat',s:'Tres datos',h:'¿Estos tres datos están bien?',p:'Son los que puse en Common App y deben coincidir con su School Report.',f:[['53','alumnos en la generación'],['Sin','ranking'],['9.6','de promedio, sobre 10']],
- o:[['Sí, los tres'],['Hay que corregir algo','t','¿Cuál, y cuál es el dato correcto?']]},
-{id:'hum',s:'Humanidades I',h:'Humanidades I, primer semestre: ¿9.8 u 8.7?',p:'El SICEMS dice 9.8 y el transcript de IHS, 98. El de la escuela en inglés dice 8.7.',
- o:[['9.8'],['8.7'],['Lo reviso al regresar']]},
-{id:'mid',s:'Mid Year Report',h:'¿El Mid Year Report también sale en enero?',p:'Es el que lleva las calificaciones del primer semestre.',
+{id:'mat',s:'Nombres oficiales',h:'Mis materias no llevan su nombre oficial',
+ v:[['En mi solicitud puse','“Art”','un nombre traducido, no el oficial'],['La boleta dice','¿?','¿Historia del Arte?','q']],
+ p:'Me pasa con las 12 de este año, y las universidades las comparan con el transcript.',q:'¿Cómo me pasa los nombres oficiales?',n:'Me sirven más antes del 5 de enero. Si no se puede, no pasa nada.',
+ o:[['Le mando una foto de la lista'],['Las escribo aquí','m'],['Se los doy al regresar']]},
+{id:'srp',s:'School Report',h:'Su carta ya llegó, pero el School Report no',
+ v:[['Su recomendación','Enviada','el 19 de octubre','ok'],['School Report','Sin empezar','en Harvard, Yale y NYU','no']],
+ p:'Son dos formularios distintos. En el que falta van el transcript, 53 alumnos en la generación y “sin ranking”, igual que en mi solicitud.',q:'¿Cuándo podría enviarlo?',n:'Las universidades lo aceptan en enero, después de la fecha límite.',
+ o:[['En enero, al regresar'],['Yo lo tenía como enviado','t','¿Cómo o cuándo lo mandó?'],['Necesito ayuda con esto','t','¿En qué le ayudo?']]},
+{id:'tra',s:'Transcript',h:'Un transcript dice que ya me gradué',
+ v:[['El del 23 de diciembre','No usar','sin firma, 11.º grado, graduado el 16 de diciembre','no'],['El del 29 de diciembre','Correcto','firmado, 12.º grado, graduación por definir','ok']],
+ p:'IHS le mandó los dos. El equivocado se llama “Final Transcript”, así que es fácil confundirlos.',q:'¿Me ayuda a que solo se suba el del 29?',
+ o:[['Sí, solo el del 29'],['Ya había subido el del 23'],['No encuentro el del 29']]},
+{id:'gpa',s:'Promedio',h:'Mi promedio no cuadra',
+ v:[['El que usted me dio','9.6','es el que puse en mi solicitud'],['El que dan mis boletas','9.76','38 materias, de 10.º y 11.º']],
+ p:'Su School Report y mi solicitud tienen que decir el mismo número.',q:'¿Cuál va a poner usted?',
+ o:[['9.6, es el oficial'],['9.76, hay que cambiarlo'],['Otro número','t','¿Cuál, y de dónde sale?'],['Tengo que revisarlo']]},
+{id:'hum',s:'Humanidades I',h:'Una materia tiene dos calificaciones',
+ v:[['SICEMS e IHS','9.8','los dos coinciden'],['Transcript de la escuela','8.7','el que está en inglés']],
+ p:'Es Humanidades I, primer semestre de 10.º. Si se manda el de la escuela así, las universidades verán dos números distintos.',q:'¿Cuál es la correcta?',
+ o:[['9.8, corrijo el de la escuela'],['8.7'],['Tengo que revisarlo']]},
+{id:'mid',s:'Mid Year Report',h:'Nadie ha visto mis calificaciones de este año',
+ v:[['En el transcript van','10.º y 11.º','ya terminados','ok'],['Les falta','12.º','con el Mid Year Report','no']],
+ p:'Ese reporte lo manda usted cuando cierre el semestre. Así las ven antes de decidir.',q:'¿Podría salir en enero?',
  o:[['Sí, en enero'],['Un poco después'],['Lo vemos en persona']]}];
+Q.unshift(Q.splice(2,1)[0]);
 const N=Q.length,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='uvas.v1',quiet=matchMedia('(prefers-reduced-motion:reduce)');
-let S={i:-1,a:{},t:{},m:{},th:''};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const KEY='uvas.v2',quiet=matchMedia('(prefers-reduced-motion:reduce)');
+let S={i:-1,a:{},t:{},m:{},c:{},th:''};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const done=()=>Q.filter(q=>S.a[q.id]).length;
 
@@ -93,6 +113,7 @@ const P=[[152,112],[200,104],[248,112],[176,154],[224,154],[200,196]];
 $('#vine').innerHTML=`<defs><radialGradient id="u" cx=".35" cy=".3"><stop offset="0" stop-color="#86b48b"/><stop offset=".5" stop-color="#3f7d57"/><stop offset="1" stop-color="#1c4a35"/></radialGradient><radialGradient id="l" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffdc85"/><stop offset="1" stop-color="#d9912f"/></radialGradient><radialGradient id="h"><stop offset="0" stop-color="#ffdb88" stop-opacity=".62"/><stop offset="1" stop-color="#ffdb88" stop-opacity="0"/></radialGradient></defs>
 <path d="M-420 26C-250 -6 -120 44 20 20S260 -4 400 26 660 6 820 24" fill="none" stroke="#5b4a35" stroke-width="7" stroke-linecap="round"/>
 ${[[60,20,-20],[330,16,24],[-90,22,10],[490,20,-14],[-250,10,-24],[640,12,18]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C-26 4-40 24-30 44-20 40-14 46-12 58-2 50 6 50 14 58 16 46 24 40 34 42 42 22 24 4 0 0Z" fill="#2f6a49"/><path d="M0 4V46M0 20L-18 34M0 20L18 34" stroke="#1f4d36" stroke-width="2" fill="none"/></g>`).join('')}
+<g id="bug"><g transform="translate(0 -9)"><path d="M-5 5v4M0 6v4M5 5v4" stroke="#1b1512" stroke-width="1.6"/><circle cx="8" cy="1" r="4.4" fill="#1b1512"/><path d="M10-2l4-5M12 0l5-3" stroke="#1b1512" stroke-width="1.2" fill="none"/><path d="M-9 5A9 9 0 0 1 9 5Z" fill="#d6452f"/><circle cx="-3" cy="0" r="1.9" fill="#1b1512"/><circle cx="3" cy="1.500" r="1.7" fill="#1b1512"/></g><animateMotion dur="44s" repeatCount="indefinite" rotate="auto" path="M20 20C160 -4 260 -4 400 26C260 -4 160 -4 20 20Z"/></g>
 <g id="cl"><path d="M200 14C196 40 204 56 200 84M200 70C180 78 164 84 154 94M200 70C222 78 236 84 246 94" fill="none" stroke="#6d5a3f" stroke-width="5" stroke-linecap="round"/>
 ${P.map(([x,y],i)=>`<g class="g" data-g="${i}" role="button" tabindex="0"><circle class="halo" cx="${x}" cy="${y}" r="62" fill="url(#h)"/><circle class="b" cx="${x}" cy="${y}" r="25" fill="url(#u)"/><ellipse cx="${x-8}" cy="${y-10}" rx="6" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 ${x-8} ${y-10})"/><circle class="r" cx="${x}" cy="${y}" r="30" fill="none" stroke="#ffe3a1" stroke-width="2"/></g>`).join('')}</g>`;
 function grapes(){document.querySelectorAll('.g').forEach((g,i)=>{const on=!!S.a[Q[i].id];g.classList.toggle('on',on);g.classList.toggle('now',S.i===i);g.querySelector('.b').setAttribute('fill',on?'url(#l)':'url(#u)');g.setAttribute('aria-label',`Pregunta ${i+1}, ${Q[i].s}: ${on?'contestada':'sin contestar'}`)})}
@@ -110,27 +131,28 @@ addEventListener('resize',size);document.addEventListener('visibilitychange',run
 
 /* pantallas */
 function hi(){const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11?'Feliz fin de año':m===0&&n<=15?'Feliz Año Nuevo':'Seis preguntas cortas'}
-function val(q){const a=S.a[q.id];if(!a)return '';const o=q.o.find(o=>o[0]===a);let e='';if(o&&o[1]==='t')e=(S.t[q.id]||'').trim();if(o&&o[1]==='m')e=MAT.filter(x=>(S.m[x]||'').trim()).map(x=>`${x} = ${S.m[x].trim()}`).join('; ');return a+(e?': '+e:'')}
+function val(q){const a=S.a[q.id],c=(S.c[q.id]||'').trim();if(!a)return c;const o=q.o.find(o=>o[0]===a);let e='';if(o&&o[1]==='t')e=(S.t[q.id]||'').trim();if(o&&o[1]==='m')e=MAT.filter(x=>(S.m[x]||'').trim()).map(x=>`${x} = ${S.m[x].trim()}`).join('; ');return a+(e?': '+e:'')+(c?' ('+c+')':'')}
 function text(){return ['Respuestas de Ms. Andrea','',...Q.map((q,i)=>`${i+1}. ${q.s}: ${val(q)||'(pendiente)'}`)].join('\n')}
 function extra(q){const o=q.o.find(o=>o[0]===S.a[q.id]);if(!o||!o[1])return '';
  return `<div class="x">${o[1]==='t'?`<textarea data-t="${q.id}" aria-label="${esc(o[2])}" placeholder="${esc(o[2])}">${esc(S.t[q.id])}</textarea>`:MAT.map(x=>`<label>${x}<input data-m="${x}" value="${esc(S.m[x])}" autocomplete="off"></label>`).join('')}</div><button class="btn" data-go="1">Siguiente</button>`}
-function render(focus){document.body.classList.toggle('start',S.i<0);let h;
- if(S.i<0){const d=done();h=`<p class="k">${hi()}</p><h1>Hola, Ms. Andrea</h1><p class="p">Son seis preguntas, una por uva. Casi todas se contestan con un toque.</p><p class="small">Nada urge hoy. Puede dejarlas a la mitad y seguir después: aquí se guardan.</p><button class="btn" data-to="${d&&d<N?Q.findIndex(q=>!S.a[q.id]):d===N?N:0}">${d===N?'Ver mis respuestas':d?'Seguir donde iba':'Empezar'}</button>`}
- else if(S.i<N){const q=Q[S.i];h=`<p class="k">${S.i+1} de ${N}</p><h2>${q.h}</h2><p class="p">${q.p}</p>${q.f?`<div class="f">${q.f.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div>`:''}<div class="opts">${q.o.map(o=>`<button class="o" data-o="${esc(o[0])}" aria-pressed="${S.a[q.id]===o[0]}">${o[0]}</button>`).join('')}</div>${extra(q)}${q.n?`<p class="small">${q.n}</p>`:''}<div class="nav"><button data-go="-1">Atrás</button><button data-go="1">${S.a[q.id]?'Siguiente':'Saltar'}</button></div>`}
+function render(focus){document.body.classList.toggle('still',!focus&&S.i>=0);document.body.classList.toggle('start',S.i<0);let h;
+ if(S.i<0){const d=done();h=`<p class="k">${hi()}</p><h1>Hola, Ms. Andrea</h1><p class="p">Hay seis detalles de mi solicitud que solo usted puede resolver. Van uno por uva, y casi todos con un toque.</p><p class="small">Nada urge hoy. Puede dejarlo a la mitad y seguir después: aquí se guarda.</p><button class="btn" data-to="${d&&d<N?Q.findIndex(q=>!S.a[q.id]):d===N?N:0}">${d===N?'Ver mis respuestas':d?'Seguir donde iba':'Empezar'}</button>`}
+ else if(S.i<N){const q=Q[S.i];h=`<p class="k">${S.i+1} de ${N}</p><h2>${q.h}</h2><div class="v">${q.v.map(v=>`<div class="${v[3]||''}"><i>${v[0]}</i><b${q.v.some(z=>z[1].length>6)?' class="w"':''}>${v[1]}</b>${v[2]}</div>`).join('')}</div><p class="p">${q.p}</p><h3>${q.q}</h3><div class="opts">${q.o.map(o=>`<button class="o" data-o="${esc(o[0])}" aria-pressed="${S.a[q.id]===o[0]}">${o[0]}</button>`).join('')}</div>${extra(q)}${q.n?`<p class="small">${q.n}</p>`:''}${S.c[q.id]||S.oc?`<div class="x"><textarea data-c="${q.id}" aria-label="Comentario" placeholder="Su comentario">${esc(S.c[q.id])}</textarea></div>`:''}<div class="nav"><button data-go="-1">Atrás</button>${S.c[q.id]||S.oc?'':'<button id="ac">Agregar comentario</button>'}<button data-go="1">${S.a[q.id]?'Siguiente':'Saltar'}</button></div>`}
  else{const d=done();h=`<p class="k">${d===N?'Las seis, listas':`${d} de ${N} contestadas`}</p><h2>${d===N?'¡Muchas gracias!':'Gracias. Puede mandarlas así.'}</h2><p class="p">Solo falta un toque para que me lleguen.</p><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text())}">Mandar a Diego por WhatsApp</a><button class="lk" id="cp">Copiar el texto</button><textarea class="ta" id="ta" readonly hidden aria-label="Respuestas"></textarea><ul class="s">${Q.map((q,i)=>`<li><button data-to="${i}"><span>${q.s}</span>${val(q)?`<b>${esc(val(q))}</b>`:'<span class="no">Pendiente</span>'}</button></li>`).join('')}</ul>`}
  $('#m').innerHTML=h;grapes();if(focus){$('#m').focus({preventScroll:true});scrollTo({top:0,behavior:quiet.matches?'auto':'smooth'})}}
-let tm=0;function to(i){clearTimeout(tm);S.i=Math.max(-1,Math.min(N,i));save();render(1);if(S.i===N&&done()===N)burst(4)}
+let tm=0;function to(i){clearTimeout(tm);S.oc=0;S.i=Math.max(-1,Math.min(N,i));save();render(1);if(S.i===N&&done()===N)burst(4)}
 document.addEventListener('click',async e=>{const g=e.target.closest('.g');if(g){to(+g.dataset.g);return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.to!==undefined)to(+d.to);else if(d.go)to(S.i+ +d.go);
- else if(d.o){const q=Q[S.i],nu=!S.a[q.id];S.a[q.id]=d.o;save();render();if(nu)burst(1);const o=q.o.find(o=>o[0]===d.o);clearTimeout(tm);if(o[1]){const f=$('.x textarea,.x input');f&&f.focus()}else tm=setTimeout(()=>to(S.i+1),750)}
+ else if(d.o){const q=Q[S.i],nu=!S.a[q.id];S.a[q.id]=d.o;save();render();if(nu)burst(1);const o=q.o.find(o=>o[0]===d.o);clearTimeout(tm);if(o[1]){const f=$('.x textarea,.x input');f&&f.focus()}else if(!$('[data-c]'))tm=setTimeout(()=>to(S.i+1),750)}
+ else if(b.id==='ac'){S.oc=1;render();$('[data-c]').focus()}
  else if(b.id==='cp'){const t=$('#ta');t.value=text();try{await navigator.clipboard.writeText(t.value);b.textContent='Copiado'}catch(_){t.hidden=false;t.focus();t.select();b.textContent='Copie el texto de abajo'}}
  else if(b.id==='lt'){S.th=dark()?'light':'dark';save();look()}});
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.g');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();to(+g.dataset.g)}});
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.t)S.t[d.t]=e.target.value;else if(d.m)S.m[d.m]=e.target.value;else return;save()});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.t)S.t[d.t]=e.target.value;else if(d.m)S.m[d.m]=e.target.value;else if(d.c)S.c[d.c]=e.target.value;else return;save()});
 const dark=()=>S.th?S.th==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
 function look(){if(S.th)document.documentElement.dataset.theme=S.th;$('#lt').textContent=dark()?'Modo claro':'Modo oscuro'}
-S.i=-1;look();render();size();run();
+S.i=-1;S.oc=0;look();render();size();run();
 }
 </script>
 </body>
