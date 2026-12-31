@@ -1,280 +1,136 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- VOICE: Diego, de usted, cálido y breve. IDEA: seis preguntas, seis uvas de Año Nuevo; cada respuesta enciende una.
+PICTURE: el racimo es la barra de progreso y el menú. COLOUR: verde del Portal + dorado de luz. LAYOUT: una cosa por pantalla. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>confirmacion</title>
+<title>Seis preguntas para Ms. Andrea</title>
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Seis preguntas cortas para Ms. Andrea">
+<meta property="og:description" content="Dos minutos, y no hay prisa.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--ac:#1a63c6;--bg:light-dark(#dfeaf7,#0e1622);--card:light-dark(#ffffff,#172131);--ink:light-dark(#16202c,#e5ecf5);--mute:light-dark(#5a6878,#93a2b5);--line:light-dark(#d3dde9,#2a3648);--soft:light-dark(#f2f6fb,#121b28);--flag:light-dark(#8a6510,#d9b44a);--warn:light-dark(#a3341f,#f0846c);--act:light-dark(var(--ac),color-mix(in srgb,var(--ac) 45%,#fff));--shadow:light-dark(0 1px 2px #1d26200d,0 6px 24px #1d262012,0 1px 2px #0006)}
+:root{color-scheme:light dark;--ac:#1e5a38;--act:light-dark(#1e5a38,#9fd0b0);--bg:light-dark(#e6ece4,#0f1411);--card:light-dark(#fcfbf8,#18201b);--ink:light-dark(#1d2620,#e6ebe5);--mute:light-dark(#59655d,#9aa79f);--line:light-dark(#d5dcd3,#2d3831);--soft:light-dark(#f0f3ed,#121814)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 22%,var(--bg)),var(--bg) 55%) fixed;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:500;margin:0;line-height:1.12;text-wrap:balance}
-button,textarea{font:inherit;color:inherit}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:500;margin:0;line-height:1.16;text-wrap:balance}
+button,textarea,input{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
-.card{background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.shell{max-width:1120px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
-aside{position:sticky;top:16px;padding:18px 0 10px;max-height:calc(100vh - 32px);overflow:auto}
-.brand{padding:0 20px 14px;border-bottom:1px solid var(--line)}
-.brand small{display:block;color:var(--mute);font-size:13px}
-.brand b{font-family:Literata,serif;font-weight:500;font-size:21px}
-.grp{padding:12px 20px 4px;font-size:15px;font-weight:600}
-nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 20px 7px 30px;min-height:38px;font-size:15px}
-nav button[aria-current=page]{background:var(--soft);box-shadow:inset 3px 0 0 var(--ac);text-decoration:underline;text-underline-offset:3px}
-.dot{flex:none;width:16px;height:16px;border-radius:50%;border:1.6px dashed var(--mute)}
-.dot.ok{border:0;background:var(--act) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
-.dot.no{border:2px solid var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
-.dot.main{border-color:var(--flag);border-style:solid}
-.tools{padding:14px 20px 0;border-top:1px solid var(--line);margin-top:10px}
-.tools button{font-size:13px;color:var(--mute);min-height:36px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
-#panel{display:none;padding:12px 0 0}#panel.on{display:block}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.sw{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
-.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
-input[type=color]{width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer}
-.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:3px}
-.seg button{padding:6px 12px;border-radius:999px;font-size:13px;min-height:34px}
-.seg button[aria-pressed=true]{background:var(--card);box-shadow:var(--shadow)}
-main{padding:28px 32px 30px;border-top:4px solid var(--ac)}
-.crumb{font-size:14px;color:var(--mute)}
-main h1{font-size:clamp(28px,5vw,40px);margin-top:4px}
-.src{font-size:13px;color:var(--mute);margin-top:8px}
-.lead{max-width:64ch;margin:14px 0 0}
-.q{margin-top:22px;max-width:680px}
-.ql{display:block;margin-bottom:6px}
-.qh{font-size:14px;color:var(--mute);margin:0 0 6px}
-.ans{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);white-space:pre-line;font-weight:500}
-.ans.blank{color:var(--mute);font-weight:400;font-style:italic}
-.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-.tbl th,.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.tbl th{color:var(--mute);font-weight:600}
-.tw{overflow-x:auto;max-width:100%}
-.cl{margin-top:18px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ac) 9%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent);font-size:15px;max-width:680px}
-.cl.urg{background:color-mix(in srgb,var(--warn) 10%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 45%,transparent)}
-.cl b.t{display:block;font-size:12.5px;color:var(--act);font-weight:600;margin-bottom:2px}
-.cl.urg b.t{color:var(--warn)}
-.cl ul{margin:4px 0 0;padding-left:18px}
-.ok-box{margin-top:30px;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:3px solid var(--flag);max-width:680px}
-.ok-box p{margin:0 0 10px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);font-size:14px}
-.chip[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--ac);color:var(--act);font-weight:600}
-.chip.neg[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--warn);color:var(--warn)}
-textarea.in{width:100%;min-height:76px;margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1.5;resize:vertical}
-.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-.sp{flex:1}
-.btn{min-height:48px;padding:0 24px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600}
-.ghost{min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
-.ta{width:100%;min-height:260px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font:13px/1.5 ui-monospace,Menlo,monospace}
-.okm{color:var(--act);font-weight:600;min-height:1.5em;margin:12px 0 0}
-.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:15px}
-.dl dt{color:var(--mute)}
-.sum{margin-top:16px;display:grid;gap:6px;max-width:680px}
-.qh2{font-size:22px;margin-top:34px}
-.qa{margin-top:16px;max-width:680px;padding:16px 18px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.qa .qn{font-size:13px;color:var(--mute);margin:0 0 4px}
-.qa h3{font-size:19px;margin:0 0 8px}
-.qa .qt{margin:0 0 12px;font-size:15px}
-.qa textarea.in{min-height:56px}
-.sum div{display:flex;gap:10px;align-items:center;font-size:15px}
-@media(max-width:860px){.shell{grid-template-columns:1fr}aside{position:static;max-height:none}nav{display:flex;overflow-x:auto;gap:4px;padding:6px 10px 4px}.grp{display:none}nav button{flex:none;width:auto;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}nav button[aria-current=page]{box-shadow:inset 0 0 0 1.5px var(--ac);text-decoration:none}}
-@media(max-width:600px){main{padding:22px 16px}}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+#sky{position:relative;height:clamp(200px,31vh,290px);overflow:hidden;background:linear-gradient(#0a1420,#12302c 62%,#28533f);transition:height .5s}
+.start #sky{height:clamp(300px,48vh,440px)}
+#sky canvas{position:absolute;inset:0;width:100%;height:100%}
+#sky svg{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);overflow:visible}
+.g{cursor:pointer}.g circle.b{transition:fill .5s}.g .halo{pointer-events:none;opacity:0;transition:opacity .7s}.g.on .halo{opacity:1}
+.g .r{opacity:0}.g.now .r{opacity:1}.g:focus{outline:none}.g:focus-visible .r{opacity:1;stroke-width:3}
+#cl{transform-origin:200px 20px;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
+main{position:relative;max-width:560px;margin:-26px auto 0;padding:32px 26px 26px;background:var(--card);border-radius:26px;box-shadow:0 14px 44px #0f20162b}
+main:focus{outline:none}
+.k{font-size:14px;color:var(--mute);margin:0 0 6px}
+h1{font-size:36px}h2{font-size:27px}
+.p{margin:12px 0 0}
+.small{font-size:15px;color:var(--mute);margin:12px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 24px;margin-top:22px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600;text-decoration:none}
+.opts{display:grid;gap:10px;margin-top:22px}
+.o{min-height:54px;padding:12px 20px;border-radius:18px;text-align:left;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.o:hover{box-shadow:inset 0 0 0 1.5px var(--act)}
+.o[aria-pressed=true]{background:#ffe3a1;color:#2b2010;box-shadow:inset 0 0 0 1.5px #d9a648}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.f div{padding:12px 8px;border-radius:16px;background:var(--soft);text-align:center;font-size:14px;line-height:1.3;color:var(--mute)}
+.f b{display:block;font:500 25px/1.2 Literata,Georgia,serif;color:var(--ink)}
+.x{margin-top:14px;display:grid;gap:8px}
+.x textarea,.x input{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.x textarea{min-height:84px;resize:vertical}
+.x label{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+.nav button,.lk{min-height:44px;padding:0 10px;color:var(--mute);font-size:15px;border-radius:12px}
+.nav button:hover,.lk:hover{color:var(--ink)}
+.s{margin:18px 0 0;padding:0;list-style:none}
+.s button{display:block;width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid var(--line)}
+.s span{display:block;font-size:14px;color:var(--mute)}
+.s .no{color:var(--mute);font-weight:400}.s b{font-weight:600}
+.lk{display:block;margin:8px auto 0}
+.ta{width:100%;min-height:180px;margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-size:14px}
+footer{max-width:560px;margin:0 auto;padding:14px 26px 30px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:600px){main{padding:28px 20px 22px;border-radius:26px 26px 0 0;box-shadow:none}h1{font-size:33px}h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<div class="shell">
-<aside class="card">
-  <div class="brand"><small>Copia para confirmar · actualizada 31 dic 2026</small><b>Common App de Diego (Ham)</b></div>
-  <nav id="nav" aria-label="Secciones"></nav>
-  <div class="tools"><button id="gear" aria-expanded="false">Apariencia</button>
-  <div id="panel">
-    <div class="row"><span id="sws" style="display:flex;gap:8px;flex-wrap:wrap"></span><input type="color" id="pick" aria-label="Color propio"></div>
-    <div class="row"><span class="seg" id="mode"><button data-md="">Auto</button><button data-md="light">Día</button><button data-md="dark">Noche</button></span></div>
-  </div></div>
-</aside>
-<main class="card" id="main" aria-live="polite"></main>
-</div>
-
+<body class="start">
+<div id="sky"><canvas id="cv" aria-hidden="true"></canvas><svg id="vine" viewBox="0 0 400 300" role="group" aria-label="Seis uvas, una por pregunta"></svg></div>
+<main id="m" tabindex="-1" aria-live="polite"></main>
+<footer><span>Hecho por Diego con ayuda de Claude</span><button class="lk" id="lt" style="margin:0"></button></footer>
 <script>
 {
-/* q: question text exactly as in the Common App; a: saved answer exactly as in the Common App ('' = left blank)
-   n: note from Claude (u = urgent) */
-const PAGES=[
-{id:'hola',g:'Inicio',nav:'Para usted',title:'Hola, Andrea',
- lead:'Gracias por sus respuestas. Con ellas terminé de llenar mi Common App, y esta es una copia de cómo está hoy, 31 de diciembre, para que la revise cuando pueda y me confirme su parte. Las preguntas y respuestas están copiadas tal cual aparecen hoy en la aplicación, en inglés.',
- info:[
- '<b>Cómo usarla:</b> en cada página, toque “Está bien” o “Hay que cambiar algo” (con un comentario), y conteste las tarjetas de preguntas tocando una opción; el comentario es opcional. Así no tendremos que volver a preguntarle. Al final, en <b>Confirmar</b>, hay un botón que copia todo como texto para que me lo mande por correo o mensaje.',
- '<b>Una aclaración:</b> los recuadros azules que dicen <b>“Nota de Claude”</b> los escribió Claude, el asistente de inteligencia artificial con el que preparé esto. Son observaciones suyas, no mías ni de la escuela. Los recuadros rojos son lo más urgente.',
- '<b>Fechas límite (Regular Decision)</b><dl class="dl"><dt>1 ene 2027</dt><dd>Harvard</dd><dt>2 ene 2027</dt><dd>Yale</dd><dt>5 ene 2027</dt><dd>NYU</dd></dl>'],
- notes:[{h:'Qué cambió desde la versión del 24 de diciembre',t:'<ul><li><b>Transcript:</b> IHS ya mandó la versión corregida y firmada, con fecha <b>29 de diciembre</b> y copia a usted. Es la única que se debe usar.</li><li><b>Grades:</b> el GPA volvió a <b>9.6 sobre 10</b>, el que usted dio.</li><li><b>Courses:</b> ahora son <b>12 materias</b>, todas de Saint George. Los nueve AP de Nelson pasaron a Additional Information.</li><li><b>Graduación:</b> julio de 2027. Diego ya no aplica a Columbia.</li></ul>'},
- {u:1,h:'Lo principal: el School Report',t:'En las tres universidades sigue apareciendo como <b>“Not Started”</b> (revisado el 31 de diciembre). No hace falta enviarlo hoy: puede llegar en enero, después de las fechas límite. Está en la página “Sus formularios”.'}]},
+const MAT=['Historia','Física','Cálculo','Marketing','Arte','Finanzas','Economía','Socioemocional','Español','Inglés','Francés','Salud'];
+/* o: opciones; una opción con x abre un cuadro ('t' texto, 'm' las 12 materias) */
+const Q=[
+{id:'mat',s:'Nombres oficiales',h:'¿Cómo se llaman oficialmente mis materias de este año?',p:'Las necesito como salen en la boleta. Lo más fácil es una foto de la lista.',n:'Me sirven más antes del 5 de enero, pero si no se puede, no pasa nada.',
+ o:[['Le mando una foto por WhatsApp'],['Las escribo aquí','m'],['Se las doy al regresar']]},
+{id:'srp',s:'School Report',h:'¿Cuándo podría enviar el School Report?',p:'En Common App sigue como “Not Started” en Harvard, Yale y NYU. Puede llegar en enero, después de las fechas límite.',
+ o:[['En enero, al regresar'],['Ya lo envié'],['Necesito ayuda con esto','t','¿En qué le ayudo?']]},
+{id:'tra',s:'Transcript',h:'¿Usamos el transcript del 29 de diciembre?',p:'IHS le mandó dos. El del 29 es el correcto: viene firmado y dice 12.º grado. El del 23, “Final Transcript”, trae errores.',
+ o:[['Sí, el del 29'],['No lo encuentro, reenvíemelo']]},
+{id:'dat',s:'Tres datos',h:'¿Estos tres datos están bien?',p:'Son los que puse en Common App y deben coincidir con su School Report.',f:[['53','alumnos en la generación'],['Sin','ranking'],['9.6','de promedio, sobre 10']],
+ o:[['Sí, los tres'],['Hay que corregir algo','t','¿Cuál, y cuál es el dato correcto?']]},
+{id:'hum',s:'Humanidades I',h:'Humanidades I, primer semestre: ¿9.8 u 8.7?',p:'El SICEMS dice 9.8 y el transcript de IHS, 98. El de la escuela en inglés dice 8.7.',
+ o:[['9.8'],['8.7'],['Lo reviso al regresar']]},
+{id:'mid',s:'Mid Year Report',h:'¿El Mid Year Report también sale en enero?',p:'Es el que lleva las calificaciones del primer semestre.',
+ o:[['Sí, en enero'],['Un poco después'],['Lo vemos en persona']]}];
+const N=Q.length,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='uvas.v1',quiet=matchMedia('(prefers-reduced-motion:reduce)');
+let S={i:-1,a:{},t:{},m:{},th:''};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const done=()=>Q.filter(q=>S.a[q.id]).length;
 
-{id:'cur',g:'Education',nav:'Current or Most Recent Secondary/High School',title:'Current or Most Recent Secondary/High School',
- items:[
- {q:'Current or most recent secondary/high school',a:'Saint George Prep School\nCalle Lilas 16\nCol. Jardín\nHeroica Matamoros, Tamaulipas 87330\nMexico\nIndependent'},
- {q:'Date of entry',a:'August 2023'},
- {q:'Is this a boarding school?',a:'No'},
- {q:'Did or will you graduate from this school?',a:'Yes'},
- {q:'Graduation date',a:'July 2027'},
- {q:'Please indicate if any of these options will have affected your progression through or since secondary/high school. Check all that apply.',a:'No change in progression'}]},
+/* racimo */
+const P=[[152,112],[200,104],[248,112],[176,154],[224,154],[200,196]];
+$('#vine').innerHTML=`<defs><radialGradient id="u" cx=".35" cy=".3"><stop offset="0" stop-color="#86b48b"/><stop offset=".5" stop-color="#3f7d57"/><stop offset="1" stop-color="#1c4a35"/></radialGradient><radialGradient id="l" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffdc85"/><stop offset="1" stop-color="#d9912f"/></radialGradient><radialGradient id="h"><stop offset="0" stop-color="#ffdb88" stop-opacity=".62"/><stop offset="1" stop-color="#ffdb88" stop-opacity="0"/></radialGradient></defs>
+<path d="M-420 26C-250 -6 -120 44 20 20S260 -4 400 26 660 6 820 24" fill="none" stroke="#5b4a35" stroke-width="7" stroke-linecap="round"/>
+${[[60,20,-20],[330,16,24],[-90,22,10],[490,20,-14],[-250,10,-24],[640,12,18]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C-26 4-40 24-30 44-20 40-14 46-12 58-2 50 6 50 14 58 16 46 24 40 34 42 42 22 24 4 0 0Z" fill="#2f6a49"/><path d="M0 4V46M0 20L-18 34M0 20L18 34" stroke="#1f4d36" stroke-width="2" fill="none"/></g>`).join('')}
+<g id="cl"><path d="M200 14C196 40 204 56 200 84M200 70C180 78 164 84 154 94M200 70C222 78 236 84 246 94" fill="none" stroke="#6d5a3f" stroke-width="5" stroke-linecap="round"/>
+${P.map(([x,y],i)=>`<g class="g" data-g="${i}" role="button" tabindex="0"><circle class="halo" cx="${x}" cy="${y}" r="62" fill="url(#h)"/><circle class="b" cx="${x}" cy="${y}" r="25" fill="url(#u)"/><ellipse cx="${x-8}" cy="${y-10}" rx="6" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 ${x-8} ${y-10})"/><circle class="r" cx="${x}" cy="${y}" r="30" fill="none" stroke="#ffe3a1" stroke-width="2"/></g>`).join('')}</g>`;
+function grapes(){document.querySelectorAll('.g').forEach((g,i)=>{const on=!!S.a[Q[i].id];g.classList.toggle('on',on);g.classList.toggle('now',S.i===i);g.querySelector('.b').setAttribute('fill',on?'url(#l)':'url(#u)');g.setAttribute('aria-label',`Pregunta ${i+1}, ${Q[i].s}: ${on?'contestada':'sin contestar'}`)})}
 
-{id:'oth',g:'Education',nav:'Other Secondary/High Schools',title:'Other Secondary/High Schools',
- items:[
- {q:'If you have attended any secondary/high schools not listed in the previous section, please indicate the number of schools.',a:'1'},
- {q:'Secondary/high school 2',a:'Nelson Academy\n66 W Flagler Street\nSuite 900\nMiama, FL 33130\nUSA\nCEEB Code : 650667'},
- {q:'Secondary/high school 2 from date',a:'April 2026'},
- {q:'Secondary/high school 2 to date',a:'July 2027'},
- {q:'Please provide details about why you left each of the above secondary/high schools.',a:'I have not left Nelson Academy. I am enrolled with Nelson Academy at the same time as Saint George Prep School, given that it follows an asynchronous format, and I expect to receive its diploma once my final Saint George credits are transferred.'}],
- notes:[{t:'“Miama, FL” es como aparece la dirección de Nelson en la base de datos de Common App; no se puede editar. Antes, en esta página estaba guardada American School of Tampico (donde Diego estudió hasta 8º), escondida detrás del “0”; se reemplazó por Nelson. El cuadro de explicación es obligatorio aunque Diego no haya dejado la escuela.'}]},
+/* cielo: estrellas y un cohete por respuesta */
+const cv=$('#cv'),cx=cv.getContext('2d');let W,H,st=[],pt=[],raf=0,last=0;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;st=Array.from({length:Math.round(W/9)},()=>[R()*W,R()*H*.86,.5+R()*1.1,R()*6]);draw(0)}
+function draw(t){cx.clearRect(0,0,W,H);for(const [x,y,r,f] of st){cx.globalAlpha=.35+.4*Math.abs(Math.sin(t/1900+f));cx.fillStyle='#fdf6dc';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+ pt=pt.filter(p=>p.l>0);for(const p of pt){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.98;p.l-=.018;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.9,0,7);cx.fill()}cx.globalAlpha=1}
+function loop(t){raf=requestAnimationFrame(loop);if(t-last<(pt.length?16:42))return;last=t;draw(t)}
+function run(){cancelAnimationFrame(raf);if(!quiet.matches&&!document.hidden)raf=requestAnimationFrame(loop);else draw(0)}
+function burst(n=1){if(quiet.matches)return;for(let k=0;k<n;k++){const x=W*(k%2?.8:.2)+(Math.random()-.5)*W*.16,y=H*(.28+Math.random()*.25),c=['#ffe3a1','#f6b6a0','#bfe6c8'][k%3];for(let i=0;i<44;i++){const a=i/44*6.283,v=1.2+Math.random()*1.9;pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}}
+addEventListener('resize',size);document.addEventListener('visibilitychange',run);new ResizeObserver(size).observe(cv);
 
-{id:'grd',g:'Education',nav:'Grades',title:'Grades',
- items:[
- {q:'Graduating class size (approx.)',a:'53'},
- {q:'Class rank reporting',a:'None'},
- {q:'GPA Scale reporting',a:'10'},
- {q:'Cumulative GPA',a:'9.6'},
- {q:'GPA weighting',a:'Unweighted'}],
- pre:[{t:'Estos datos deben coincidir con lo que su School Report diga.'},
- {h:'El GPA es 9.6 sobre 10',t:'Es el número que usted dio. Las boletas dan un poco más: <b>9.76</b> (solo bachillerato, 38 cursos) o <b>9.72</b> (con los 9 AP de Nelson). El 3.97 sobre 4.0 del transcript es el promedio de Nelson, no el de Saint George.'},
- {h:'Humanidades I: el transcript apunta a 9.8',t:'En el 1er semestre, el SICEMS dice <b>9.8</b> y la Academic Transcript del 18/12/2026 dice <b>8.7</b>. El transcript corregido del 29 de diciembre dice <b>98</b>, en línea con el SICEMS, así que el 8.7 parece ser el error.'},
- {t:'Lo que ninguno de estos documentos permite verificar: el tamaño del grupo (53) y que no se reporte ranking; esos datos los tiene la escuela.'}],
- qs:[
- {id:'gpa3',h:'¿Su School Report llevará el GPA de 9.6 sobre 10?',t:'La Common App y el School Report deben coincidir. Este número también se usará en el registro STARS de NYU.',o:['Sí, 9.6 sobre 10','No, es otro número'],ph:'Número exacto y escala, si no es 9.6 (opcional)'},
- {id:'hum',h:'Humanidades I, 1er semestre: ¿confirma que la correcta es 9.8?',t:'El SICEMS dice 9.8 y el transcript del 29 de diciembre dice 98. Solo la Academic Transcript dice 8.7.',o:['9.8 (SICEMS)','8.7 (Academic Transcript)'],ph:'Otra calificación, o comentario (opcional)'},
- {id:'grp',h:'¿Son correctos el tamaño del grupo (53) y que no se reporte ranking?',t:'Estos datos no se pueden verificar con las boletas; solo los tiene la escuela.',o:['Sí, son correctos','Hay que corregir algo'],ph:'Qué hay que corregir (opcional)'}]},
-
-{id:'crs',g:'Education',nav:'Current or Most Recent Year Courses',title:'Current or Most Recent Year Courses',main:1,
- items:[
- {h:'Please list all courses you are taking this academic year. If you are not currently enrolled, please list courses from your most recent academic year.',q:'How many courses would you like to report?',a:'12'},
- {q:'Please select the course scheduling system your institution is using.',a:'Semester'},
- {table:[
- ['History','History/Social Science','Regular/Standard','First Semester'],
- ['Physics','Physics','Regular/Standard','First Semester'],
- ['Calculus','Calculus','Regular/Standard','First Semester'],
- ['Marketing','Other/Elective','Regular/Standard','First Semester'],
- ['Art','Art (Visual or Performing)','Regular/Standard','First Semester'],
- ['Finance','Other/Elective','Regular/Standard','First Semester'],
- ['Economics','History/Social Science','Regular/Standard','First Semester'],
- ['Socioemotional Development','Other/Elective','Regular/Standard','First Semester'],
- ['Spanish','Foreign/World Language','Regular/Standard','First Semester'],
- ['English','Foreign/World Language','Regular/Standard','First Semester'],
- ['French','Foreign/World Language','Regular/Standard','First Semester'],
- ['Health','Physical Education/Health','Regular/Standard','First Semester']]}],
- notes:[{h:'Por qué solo aparecen 12 materias',t:'La aplicación pide <b>solo las materias de este año escolar</b>, así que los semestres anteriores no van aquí; las universidades los verán en el transcript. Los nueve AP de Nelson ya están terminados y aparecen en Additional Information, donde también se explica que el horario del 6º semestre aún no se ha publicado.'},
- {t:'Para que usted lo verifique:<ul><li>Usted solo definió el área de los idiomas (Foreign/World Language). Las demás áreas las asignó Claude.</li><li>Los nombres salen de las notas de Diego en Notion, traducidos; no los cotejamos con la boleta oficial.</li></ul>'}]},
-
-{id:'hon',g:'Education',nav:'Honors',title:'Honors',
- items:[{q:'Do you wish to report any honors related to your academic achievements beginning with the ninth grade or international equivalent?',a:'No'}]},
-
-{id:'tst',g:'Testing',nav:'Tests Taken',title:'Tests Taken',
- items:[
- {q:'In addition to sending official score reports as required by colleges, do you wish to self-report scores or future test dates for any of the following standardized tests: ACT, SAT/SAT Subject, AP, IB, Cambridge, TOEFL, PTE Academic, IELTS, and Duolingo English Test?',a:'Yes'},
- {q:'Indicate all tests you wish to report. Be sure to include tests you expect to take in addition to tests you have already taken.',a:'SAT Tests, Duolingo English Test'},
- {q:'International applicants: Is promotion within your educational system based upon standard leaving examinations given at the end of lower and/or senior secondary school by a state or national leaving examinations board? (Students studying in the US typically answer no to this question.)',a:'No'}],
- notes:[{t:'No hay calificaciones de exámenes AP: Nelson no ofrece los exámenes, solo los cursos.'}]},
-
-{id:'frm',g:'Universidades',nav:'Sus formularios',title:'Recommenders and FERPA: Counselor',main:1,
- src:'Igual en las tres: Harvard, Yale y NYU',
- items:[
- {q:'Counselor',a:'Andrea Martínez\nSchool Counselor\nInvited on 09/21/2026'},
- {q:'School Report',a:'Not Started'},
- {q:'Counselor Recommendation',a:'Submitted : 10/19/2026'},
- {q:'Optional Report',a:''},{q:'Optional Report 2',a:''},{q:'Mid Year Report',a:''},{q:'Final Report',a:''}],
- notes:[{u:1,h:'El School Report no aparece como enviado',t:'En las tres universidades dice “Not Started” (revisado el 31 de diciembre). Es el formulario que acompaña al transcript, el perfil escolar y los datos de Grades. <b>Puede llegar en enero</b>, después de las fechas límite. Si usted ya lo mandó por otra vía, o lo dejó a medias en su cuenta de Common App, avíseme para entender qué pasa.'},
- {u:1,h:'Qué transcript usar: el del 29 de diciembre',t:'IHS le copió dos versiones. Se distinguen así:<div class="tw"><table class="tbl"><thead><tr><th></th><th>La correcta</th><th>La que tiene errores</th></tr></thead><tbody><tr><td>Archivo</td><td><b>OFFICIAL TRANSCRIPT - DIEGO DOMINGUEZ HAM</b></td><td>HDominguez - Final Transcript</td></tr><tr><td>Fecha del correo</td><td>29/12/2026</td><td>23/12/2026</td></tr><tr><td>Firma</td><td>Sí</td><td>No</td></tr><tr><td>Grado</td><td>12</td><td>11</td></tr><tr><td>Fecha de graduación</td><td>TBD (por definir)</td><td>16/12/2026</td></tr></tbody></table></div>Nelson pondrá la fecha de graduación cuando reciba las últimas boletas de 12º de Saint George.'}],
- qs:[
- {id:'srp2',h:'¿En qué estado está el School Report?',t:'Aparece como “Not Started” en las tres universidades.',o:['Ya lo envié','Lo envío en enero','Necesito ayuda para enviarlo'],ph:'Fecha en que lo envió o lo enviará (opcional)'},
- {id:'mid2',h:'¿Enviará el Mid Year Report cuando estén las calificaciones del primer semestre?',t:'Habíamos quedado en que sale en enero. Ahí también pueden ir las materias del 6º semestre.',o:['Sí, en enero','Sí, pero más tarde','No, hay otro plan'],ph:'Fecha aproximada, o comentario (opcional)'},
- {id:'eur',h:'¿Podría darme mis calificaciones oficiales de 9º a 11º a más tardar el 15 de enero?',t:'Son para las universidades de Europa; la primera cierra en enero. Las del primer semestre de 12º pueden venir después, cuando ya sean definitivas.',o:['Sí, para el 15 de enero','Sí, pero más tarde','Necesito más información'],ph:'Fecha aproximada, o comentario (opcional)'}]},
-
-{id:'stars',g:'Universidades',nav:'NYU: STARS',title:'NYU: STARS (registro de calificaciones)',main:1,
- lead:'NYU pide que Diego llene STARS, un registro de calificaciones que se captura a mano a partir de las boletas. Ya está capturado con las dos boletas de Diego (38 cursos de Saint George y los 9 AP de Nelson), pero no se envía hasta que usted conteste. Quedan 4 detalles, y su promedio y la calificación de Humanidades I (en la página Grades) se usarán aquí también.',
- notes:[{u:1,h:'Una vez enviado, STARS ya no se puede modificar',t:'NYU lo compara después con el transcript oficial. Por eso, todo lo de abajo debe quedar resuelto antes de enviarlo.'}],
- qs:[
- {id:'esc',h:'¿La escuela tiene una equivalencia oficial de números a letras?',t:'STARS pide cómo se convierten las calificaciones numéricas a letras (por ejemplo, 9 a 10 = A).',o:['Sí, existe','No existe'],ph:'Si existe, escríbala (por ejemplo, 9 a 10 = A, 8 a 8.9 = B)'},
- {id:'con',h:'¿Quiere que su nombre y contacto aparezcan en STARS?',t:'STARS tiene una sección para el consejero. Por ahora está vacía.',o:['Sí, con mi nombre y contacto','Prefiero que no aparezca'],ph:'Nombre y correo como quiere que aparezcan (si dijo que sí)'},
- {id:'idi',h:'¿En qué idioma se imparten las materias?',t:'Puse español en las materias del bachillerato, e inglés en English I a IV y en los AP.',o:['Está bien así','Hay que cambiarlo'],ph:'Cuáles cambian y a qué idioma (opcional)'},
- {id:'f23b',h:'¿Son correctas las 10 materias de 2023-24 que trae el transcript?',t:'Las boletas empiezan en agosto de 2024, así que ese ciclo quedó vacío en STARS. El transcript del 29 de diciembre sí lo trae, a nombre de Saint George: English I (100), Business Finance (100), Art I (97), Physical Education II (83), Integrated Math I (100), Chemistry (100), World History (97), Ethics I (100), Spanish I (97) y French I (100). Si son correctas, se agregan a STARS.',o:['Sí, son correctas','Hay que corregir algo','No, debe quedar vacío'],ph:'Qué hay que corregir (opcional)'}]},
-
-{id:'dis',g:'Universidades',nav:'Preguntas de disciplina',title:'Preguntas de disciplina',
- src:'Harvard (Other Information) y Yale (Additional Questions)',
- items:[
- {h:'Harvard University',q:'Have you ever been found responsible for a disciplinary violation at any educational institution you have attended from the ninth grade (or the international equivalent) forward, whether related to academic misconduct or behavioral misconduct, that resulted in a disciplinary action?',a:'No'},
- {h:'Yale University',q:'3. We believe that interactions with school disciplinary processes often occur in circumstances that are vital to understanding a student’s experience and its impact on their academic and personal life. Since entering high school, have you ever been found responsible for a disciplinary violation, whether related to academic misconduct or behavioral misconduct, that resulted in probation, suspension, removal, dismissal, or expulsion from your school?',a:'No'}]},
-
-{id:'uni',g:'Universidades',nav:'Otras preguntas',title:'Otras preguntas de las universidades',
- items:[
- {h:'Harvard University · Academics',q:'If you listed any honors or awards in the Honors section of the Common Application, please provide a link to the honor/award if available.',a:''},
- {h:'Yale University · Academics',q:'Include scores from any additional standardized tests you wish to have considered (e.g. A-Levels, AIME, school leaving certificates). If your school makes predictions for A-Level or IB exams, note them here. Provide the name, score, and date (month and year) you completed or will complete the test.',a:''},
- {h:'New York University · Academics',q:'NYU requires a complete record of your secondary/high school education.',a:'I will list my current or most recent secondary/high school as well as all other secondary/high schools I have attended in the Common App Education section.'},
- {h:'New York University · Academics',q:'NYU requires the Self-reported Transcript and Academic Record System (STARS).',a:'I will obtain a copy of my high school transcript and complete the STARS.'}],
- notes:[{t:'La de Yale quedó en blanco, como usted indicó (no hay certificado adicional al kárdex). Honors está en “No”, así que el enlace de Harvard también queda en blanco.'}]},
-
-{id:'ok',g:'Confirmar',nav:'Confirmar y enviar',title:'Confirmar y enviar'}
-];
-
-const $=s=>document.querySelector(s);
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let S=ls.get('snap.v1',null)||{pg:'hola',st:{},cm:{},fin:'',done:''};S.qa=S.qa||{};if(!S.d31){['cur','oth','grd','crs','tst','frm','stars'].forEach(k=>delete S.st[k]);S.done='';S.d31=1}
-const save=()=>ls.set('snap.v1',S);
-const rev=PAGES.filter(p=>p.items||p.qs);
-
-function nav(){let g='',h='';PAGES.forEach(p=>{if(p.g!==g){g=p.g;h+=`<div class="grp">${esc(g)}</div>`}
- const st=S.st[p.id];h+=`<button data-pg="${p.id}"${S.pg===p.id?' aria-current="page"':''}><span class="dot${st==='ok'?' ok':st==='no'?' no':p.main?' main':''}"></span>${esc(p.nav)}</button>`});$('#nav').innerHTML=h}
-function note(n){return `<div class="cl${n.u?' urg':''}"><b class="t">Nota de Claude${n.h?': '+esc(n.h):''}</b>${n.t}</div>`}
-function qa(q,i,n){const x=S.qa[q.id]||{};return `<div class="qa"><p class="qn">Pregunta ${i+1} de ${n}</p><h3>${esc(q.h)}</h3><p class="qt">${q.t}</p><div class="chips">${q.o.map(o=>`<button class="chip" data-qa="${q.id}" data-v="${esc(o)}" aria-pressed="${x.v===o}">${esc(o)}</button>`).join('')}</div><textarea class="in" data-qt="${q.id}" aria-label="Comentario" placeholder="${esc(q.ph)}">${esc(x.t)}</textarea></div>`}
-function item(it){
- if(it.table)return `<div class="q" style="max-width:none"><div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Course name</th><th>Course subject</th><th>Course level</th><th>Course schedule</th></tr></thead><tbody>${it.table.map((r,i)=>`<tr><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
- return `<div class="q">${it.h?`<p class="qh">${esc(it.h)}</p>`:''}<span class="ql">${esc(it.q)}</span><div class="ans${it.a?'':' blank'}">${it.a?esc(it.a):'(en blanco)'}</div></div>`}
-function out(){const o=['CONFIRMACIÓN DE ANDREA: Common App de Diego (Ham)',''];
- rev.forEach(p=>{const st=S.st[p.id];o.push(`• ${p.title}: ${st==='ok'?'Está bien':st==='no'?'Hay que cambiar algo':'(sin revisar)'}`);const c=(S.cm[p.id]||'').trim();if(c)o.push(`   Comentario: ${c}`);
-  if(p.qs)p.qs.forEach(q=>{const x=S.qa[q.id]||{},t=(x.t||'').trim();o.push(`   - ${q.h} ${x.v||'(sin responder)'}${t?' · '+t:''}`)})});
- if(S.fin.trim())o.push('','Algo más: '+S.fin.trim());
- o.push('',S.done==='yes'?'✓ Doy por concluida mi parte en la aplicación.':S.done==='no'?'✗ Aún no doy por concluida mi parte.':'(Sin confirmación final)');
- return o.join('\n')}
-function render(){nav();const p=PAGES.find(x=>x.id===S.pg)||PAGES[0],i=PAGES.indexOf(p),nx=PAGES[i+1];
- let h=`<div class="crumb">${esc(p.g)}</div><h1>${esc(p.title)}</h1>${p.src?`<p class="src">${esc(p.src)}</p>`:''}${p.lead?`<p class="lead">${esc(p.lead)}</p>`:''}`;
- if(p.info)h+=p.info.map(x=>`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">${x}</div>`).join('');
- if(p.items)h+=p.items.map(item).join('');
- if(p.pre)h+=p.pre.map(note).join('');
- if(p.notes)h+=p.notes.map(note).join('');
- if(p.qs)h+=`<h2 class="qh2">Preguntas para usted</h2>`+p.qs.map((q,i)=>qa(q,i,p.qs.length)).join('');
- if(p.items||p.qs){const st=S.st[p.id];h+=`<div class="ok-box"><p>${p.qs?'¿Lo demás de esta página está bien?':'¿Esta página está bien?'}</p><div class="chips"><button class="chip" data-st="ok" aria-pressed="${st==='ok'}">Está bien</button><button class="chip neg" data-st="no" aria-pressed="${st==='no'}">Hay que cambiar algo</button></div><textarea class="in" data-cm="${p.id}" aria-label="Comentario" placeholder="Comentario para Diego (opcional)">${esc(S.cm[p.id])}</textarea></div>`}
- if(p.id==='ok'){const pend=rev.filter(x=>!S.st[x.id]);
-  h+=`<div class="sum">${rev.map(x=>{const st=S.st[x.id];return `<div><span class="dot${st==='ok'?' ok':st==='no'?' no':''}"></span>${esc(x.title)}</div>`}).join('')}</div>
-  ${(()=>{const u=PAGES.flatMap(p=>(p.qs||[]).filter(q=>!(S.qa[q.id]||{}).v).map(q=>({p,q})));if(!u.length)return `<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">Contestó todas las preguntas. Gracias.</div>`;const by={};u.forEach(x=>{(by[x.p.id]=by[x.p.id]||{p:x.p,n:0}).n++});return `<div class="cl urg"><b class="t">Faltan preguntas por contestar</b>${Object.values(by).map(x=>`<button class="ghost" data-pg="${x.p.id}" style="margin:6px 8px 0 0">${esc(x.p.nav)}: ${x.n}</button>`).join('')}</div>`})()}
-  ${pend.length?`<div class="cl" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">Páginas sin revisar: ${esc(pend.map(x=>x.nav).join(', '))}. Se copian igual.</div>`:''}
-  <div class="ok-box" style="border-left-color:var(--ac)"><p>¿Da por concluida su parte en la aplicación de Diego?</p><div class="chips"><button class="chip" data-done="yes" aria-pressed="${S.done==='yes'}">Sí, mi parte está concluida</button><button class="chip neg" data-done="no" aria-pressed="${S.done==='no'}">Todavía no</button></div><textarea class="in" data-fin="1" aria-label="Algo más" placeholder="¿Algo más que deba saber? (opcional)">${esc(S.fin)}</textarea></div>
-  <div class="foot"><button class="btn" id="cp">Copiar respuestas</button><span class="sp"></span><button class="ghost" id="see">Ver el texto</button></div><p class="okm" id="okm" aria-live="polite"></p><textarea class="ta" id="ta" readonly hidden>${esc(out())}</textarea>`}
- else h+=`<div class="foot"><span class="sp"></span>${nx?`<button class="btn" data-pg="${nx.id}">${p.id==='hola'?'Empezar':'Continue'}</button>`:''}</div>`;
- $('#main').innerHTML=h}
-function go(id){S.pg=id;save();render();window.scrollTo({top:0})}
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.closest('#panel')||b.id==='gear')return;const d=b.dataset;
- if(d.pg){go(d.pg);return}
- if(d.qa){const x=S.qa[d.qa]||(S.qa[d.qa]={});x.v=x.v===d.v?'':d.v}
- else if(d.st){S.st[S.pg]=S.st[S.pg]===d.st?undefined:d.st}
- else if(d.done){S.done=S.done===d.done?'':d.done}
- else if(b.id==='see'){const t=$('#ta');t.value=out();t.hidden=!t.hidden;return}
- else if(b.id==='cp'){const t=out(),ta=$('#ta'),m=$('#okm');ta.value=t;try{if(!navigator.clipboard)throw 0;await navigator.clipboard.writeText(t);m.textContent='Copiado. Péguelo en un correo o mensaje para Diego.';b.textContent='Copiado ✓'}catch(_){ta.hidden=false;ta.focus();ta.select();m.textContent='Seleccione el texto, cópielo y péguelo en un mensaje para Diego.'}return}
- else return;save();render()});
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.cm!==undefined)S.cm[d.cm]=t.value;else if(d.qt!==undefined){(S.qa[d.qt]||(S.qa[d.qt]={})).t=t.value}else if(d.fin)S.fin=t.value;else return;save()});
-
-const AC=['#1a63c6','#1e5a38','#2d5f7a','#7a4b2d','#5b4a7a'],root=document.documentElement;
-let ac=ls.get('cons.ac2','#1a63c6'),mode=ls.get('cons.mode','');
-function look(){root.style.setProperty('--ac',ac);if(mode)root.dataset.theme=mode;else delete root.dataset.theme;
- $('#sws').innerHTML=AC.map((c,i)=>`<button class="sw" style="background:${c}" data-c2="${c}" aria-label="${i===0?'Azul Common App':c}" aria-pressed="${c===ac}"></button>`).join('');
- $('#pick').value=ac;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===mode))}
-$('#gear').onclick=()=>{const on=$('#panel').classList.toggle('on');$('#gear').setAttribute('aria-expanded',on)};
-$('#sws').addEventListener('click',e=>{const c=e.target.dataset.c2;if(c){ac=c;ls.set('cons.ac2',ac);look()}});
-$('#pick').oninput=e=>{ac=e.target.value;ls.set('cons.ac2',ac);look()};
-$('#mode').addEventListener('click',e=>{const m=e.target.dataset.md;if(m!==undefined){mode=m;ls.set('cons.mode',mode);look()}});
-look();render();
+/* pantallas */
+function hi(){const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11?'Feliz fin de año':m===0&&n<=15?'Feliz Año Nuevo':'Seis preguntas cortas'}
+function val(q){const a=S.a[q.id];if(!a)return '';const o=q.o.find(o=>o[0]===a);let e='';if(o&&o[1]==='t')e=(S.t[q.id]||'').trim();if(o&&o[1]==='m')e=MAT.filter(x=>(S.m[x]||'').trim()).map(x=>`${x} = ${S.m[x].trim()}`).join('; ');return a+(e?': '+e:'')}
+function text(){return ['Respuestas de Ms. Andrea','',...Q.map((q,i)=>`${i+1}. ${q.s}: ${val(q)||'(pendiente)'}`)].join('\n')}
+function extra(q){const o=q.o.find(o=>o[0]===S.a[q.id]);if(!o||!o[1])return '';
+ return `<div class="x">${o[1]==='t'?`<textarea data-t="${q.id}" aria-label="${esc(o[2])}" placeholder="${esc(o[2])}">${esc(S.t[q.id])}</textarea>`:MAT.map(x=>`<label>${x}<input data-m="${x}" value="${esc(S.m[x])}" autocomplete="off"></label>`).join('')}</div><button class="btn" data-go="1">Siguiente</button>`}
+function render(focus){document.body.classList.toggle('start',S.i<0);let h;
+ if(S.i<0){const d=done();h=`<p class="k">${hi()}</p><h1>Hola, Ms. Andrea</h1><p class="p">Son seis preguntas, una por uva. Casi todas se contestan con un toque.</p><p class="small">Nada urge hoy. Puede dejarlas a la mitad y seguir después: aquí se guardan.</p><button class="btn" data-to="${d&&d<N?Q.findIndex(q=>!S.a[q.id]):d===N?N:0}">${d===N?'Ver mis respuestas':d?'Seguir donde iba':'Empezar'}</button>`}
+ else if(S.i<N){const q=Q[S.i];h=`<p class="k">${S.i+1} de ${N}</p><h2>${q.h}</h2><p class="p">${q.p}</p>${q.f?`<div class="f">${q.f.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div>`:''}<div class="opts">${q.o.map(o=>`<button class="o" data-o="${esc(o[0])}" aria-pressed="${S.a[q.id]===o[0]}">${o[0]}</button>`).join('')}</div>${extra(q)}${q.n?`<p class="small">${q.n}</p>`:''}<div class="nav"><button data-go="-1">Atrás</button><button data-go="1">${S.a[q.id]?'Siguiente':'Saltar'}</button></div>`}
+ else{const d=done();h=`<p class="k">${d===N?'Las seis, listas':`${d} de ${N} contestadas`}</p><h2>${d===N?'¡Muchas gracias!':'Gracias. Puede mandarlas así.'}</h2><p class="p">Solo falta un toque para que me lleguen.</p><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text())}">Mandar a Diego por WhatsApp</a><button class="lk" id="cp">Copiar el texto</button><textarea class="ta" id="ta" readonly hidden aria-label="Respuestas"></textarea><ul class="s">${Q.map((q,i)=>`<li><button data-to="${i}"><span>${q.s}</span>${val(q)?`<b>${esc(val(q))}</b>`:'<span class="no">Pendiente</span>'}</button></li>`).join('')}</ul>`}
+ $('#m').innerHTML=h;grapes();if(focus){$('#m').focus({preventScroll:true});scrollTo({top:0,behavior:quiet.matches?'auto':'smooth'})}}
+let tm=0;function to(i){clearTimeout(tm);S.i=Math.max(-1,Math.min(N,i));save();render(1);if(S.i===N&&done()===N)burst(4)}
+document.addEventListener('click',async e=>{const g=e.target.closest('.g');if(g){to(+g.dataset.g);return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.to!==undefined)to(+d.to);else if(d.go)to(S.i+ +d.go);
+ else if(d.o){const q=Q[S.i],nu=!S.a[q.id];S.a[q.id]=d.o;save();render();if(nu)burst(1);const o=q.o.find(o=>o[0]===d.o);clearTimeout(tm);if(o[1]){const f=$('.x textarea,.x input');f&&f.focus()}else tm=setTimeout(()=>to(S.i+1),750)}
+ else if(b.id==='cp'){const t=$('#ta');t.value=text();try{await navigator.clipboard.writeText(t.value);b.textContent='Copiado'}catch(_){t.hidden=false;t.focus();t.select();b.textContent='Copie el texto de abajo'}}
+ else if(b.id==='lt'){S.th=dark()?'light':'dark';save();look()}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.g');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();to(+g.dataset.g)}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.t)S.t[d.t]=e.target.value;else if(d.m)S.m[d.m]=e.target.value;else return;save()});
+const dark=()=>S.th?S.th==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+function look(){if(S.th)document.documentElement.dataset.theme=S.th;$('#lt').textContent=dark()?'Modo claro':'Modo oscuro'}
+S.i=-1;look();render();size();run();
 }
 </script>
 </body>
